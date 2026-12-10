@@ -1,0 +1,62 @@
+experiment_matrix:
+  - pair_id: "P1_NavFn_DWB"
+    global_planner:
+      plugin: "nav2_navfn_planner/NavfnPlanner"
+      tolerance: 0.25
+      use_astar: false
+      allow_unknown: true
+    local_controller:
+      plugin: "dwb_core::DWBLocalPlanner"
+      max_vel_x: 0.26
+      max_vel_theta: 1.0
+      acc_lim_x: 2.5
+      acc_lim_theta: 3.2
+      sim_time: 1.7
+
+  - pair_id: "P2_NavFn_RPP"
+    global_planner:
+      plugin: "nav2_navfn_planner/NavfnPlanner"
+      tolerance: 0.25
+      use_astar: false
+      allow_unknown: true
+    local_controller:
+      plugin: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
+      desired_linear_vel: 0.26
+      lookahead_dist: 0.6
+      min_lookahead_dist: 0.3
+      max_lookahead_dist: 0.9
+      use_velocity_scaled_lookahead_dist: true
+      use_regulated_linear_velocity_scaling: true
+
+  - pair_id: "P3_Smac2D_DWB"
+    global_planner:
+      plugin: "nav2_smac_planner/SmacPlanner2D"
+      tolerance: 0.25
+      downsample_costmap: false
+      allow_unknown: true
+      max_iterations: 1000000
+      motion_model_for_search: "MOORE"
+    local_controller:
+      plugin: "dwb_core::DWBLocalPlanner"
+      max_vel_x: 0.26
+      max_vel_theta: 1.0
+      acc_lim_x: 2.5
+      acc_lim_theta: 3.2
+      sim_time: 1.7
+
+  - pair_id: "P4_Smac2D_RPP"
+    global_planner:
+      plugin: "nav2_smac_planner/SmacPlanner2D"
+      tolerance: 0.25
+      downsample_costmap: false
+      allow_unknown: true
+      max_iterations: 1000000
+      motion_model_for_search: "MOORE"
+    local_controller:
+      plugin: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
+      desired_linear_vel: 0.26
+      lookahead_dist: 0.6
+      min_lookahead_dist: 0.3
+      max_lookahead_dist: 0.9
+      use_velocity_scaled_lookahead_dist: true
+      use_regulated_linear_velocity_scaling: true
