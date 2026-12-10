@@ -1,0 +1,26 @@
+maps:
+  turtlebot3_world:
+    map_yaml: "turtlebot3_world.yaml"
+    trials_per_pair: 5
+    routes:
+      - id: "world_route_1"
+        description: "Diagonal traversal across central pillars"
+        start: { x: -2.0, y: -0.5, yaw: 0.0 }
+        goal:  { x:  1.8, y:  0.8, yaw: 1.57 }
+      - id: "world_route_2"
+        description: "Tight corridor return path"
+        start: { x:  1.8, y:  0.8, yaw: -1.57 }
+        goal:  { x: -1.5, y:  1.2, yaw: 3.14 }
+
+  turtlebot3_house:
+    map_yaml: "turtlebot3_house.yaml"
+    trials_per_pair: 5
+    routes:
+      - id: "house_route_1"
+        description: "Living room to narrow doorway hallway"
+        start: { x: -3.0, y:  1.0, yaw: 0.0 }
+        goal:  { x:  2.5, y: -1.5, yaw: 0.0 }
+      - id: "house_route_2"
+        description: "Multi-room U-turn around furniture"
+        start: { x:  2.5, y: -1.5, yaw: 3.14 }
+        goal:  { x: -2.2, y: -2.0, yaw: -1.57 }
