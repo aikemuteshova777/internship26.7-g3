@@ -2,15 +2,9 @@ import os
 import pandas as pd
 import matplotlib.pyplot as plt
 
-
 def main():
     csv_path = "results/benchmark_runs.csv"
     out_dir = "results/figures"
-
-    if not os.path.exists(csv_path):
-        print(f"[ERROR] {csv_path} not found. Run benchmark_runner.py first.")
-        return
-
     os.makedirs(out_dir, exist_ok=True)
     df = pd.read_csv(csv_path)
     df["pair"] = df["planner"] + " + " + df["controller"]
@@ -34,7 +28,6 @@ def main():
         plt.close()
 
     print(f"[DONE] Saved 4 summary plots to {out_dir}/")
-
 
 if __name__ == "__main__":
     main()
