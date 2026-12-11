@@ -16,6 +16,7 @@ except ImportError:
 try:
     import rclpy
     from rclpy.node import Node
+    from rclpy.qos import qos_profile_sensor_data
     from geometry_msgs.msg import PoseStamped
     from nav_msgs.msg import Odometry
     from sensor_msgs.msg import LaserScan
@@ -58,7 +59,7 @@ class TelemetryMonitor(Node):
         self.path_length = 0.0
         self.min_obstacle_dist = float("inf")
         self.create_subscription(Odometry, "/odom", self.odom_cb, 10)
-        self.create_subscription(LaserScan, "/scan", self.scan_cb, 10)
+        self.create_subscription(LaserScan, "/scan", self.scan_cb, qos_profile_sensor_data)
 
     def odom_cb(self, msg):
         x = msg.pose.pose.position.x
