@@ -1,0 +1,81 @@
+# Experiment Plan Configuration — Track G3 (ROS 2 Nav2 on Raspberry Pi 4)
+# Student: Aike Muteshova (I33)
+# Frozen: 2026-12-14 (Week 2, Day 6)
+
+experiment:
+  id: "exp1_nav2_rpi4_benchmark"
+  description: "Benchmarking ROS 2 Nav2 global planners and local controllers under Raspberry Pi 4 compute constraints"
+  robot_model: "turtlebot3_burger"
+  ros_distro: "humble"
+  simulator: "gazebo_classic_11"
+  use_sim_time: true
+
+seeds: [42, 101, 202, 303, 404]
+
+splits:
+  environments:
+    - name: "turtlebot3_world"
+      waypoints:
+        - {x: 1.8, y: 0.5, yaw: 0.0}
+        - {x: -1.5, y: 1.2, yaw: 1.57}
+        - {x: 0.0, y: -1.6, yaw: 3.14}
+    - name: "turtlebot3_house"
+      waypoints:
+        - {x: 3.5, y: 1.0, yaw: 0.0}
+        - {x: -4.2, y: 2.5, yaw: 1.57}
+        - {x: -2.0, y: -3.0, yaw: -1.57}
+
+  compute_regimes:
+    - name: "unthrottled_baseline"
+      cpu_quota_pct: 100
+      description: "Default Codespaces container CPU allocation"
+    - name: "rpi4_throttled"
+      cpu_quota_pct: 35
+      description: "Emulated Raspberry Pi 4B (ARM Cortex-A72) compute ceiling"
+
+  planner_controller_matrix:
+    - pair_id: "navfn_dwb"
+      global_planner: "nav2_navfn_planner/NavfnPlanner"
+      local_controller: "dwb_core::DWBLocalPlanner"
+      is_baseline: true
+    - pair_id: "navfn_rpp"
+      global_planner: "nav2_navfn_planner/NavfnPlanner"
+      local_controller: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
+      is_baseline: false
+    - pair_id: "smac2d_dwb"
+      global_planner: "nav2_smac_planner/SmacPlanner2D"
+      local_controller: "dwb_core::DWBLocalPlanner"
+      is_baseline: false
+    - pair_id: "smac2d_rpp"
+      global_planner: "nav2_smac_planner/SmacPlanner2D"
+      local_controller: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
+      is_baseline: false
+
+metrics:
+  navigation:
+    - name: "success_rate"
+      unit: "ratio"
+      goal_tolerance_xy_m: 0.25
+      goal_tolerance_yaw_rad: 0.25
+      timeout_sec: 120.0
+    - name: "time_to_goal_sec"
+      unit: "seconds"
+    - name: "path_length_m"
+      unit: "meters"
+    - name: "min_obstacle_clearance_m"
+      unit: "meters"
+      source_topic: "/scan"
+  compute:
+    - name: "cpu_mean_pct"
+      unit: "percent"
+      sampling_hz: 5
+      target_nodes: ["planner_server", "controller_server"]
+    - name: "cpu_peak_pct"
+      unit: "percent"
+      sampling_hz: 5
+    - name: "ram_peak_mb"
+      unit: "megabytes"
+
+output:
+  baseline_csv: "results/baseline.csv"
+  matrix_csv: "results/results_v1.csv"
