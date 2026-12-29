@@ -1,89 +1,56 @@
-import os
+"""Build figures/*.svg and figures/table1.md from the measured drives in results/real/."""
 import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
-from scipy import stats
 
-os.makedirs("figures", exist_ok=True)
+d = pd.concat([pd.read_csv(f"results/real/main{i}_raw.csv") for i in (1, 2)])
+assert len(d) == 160, "expected 160 drives"
+ok = d[d.success == 1]
+BLUE, ORANGE = "#2a78d6", "#eb6834"
+KEYS = [(p, c, f) for p in ("NavFn", "Smac2D") for c in ("DWB", "RPP") for f in ("default", "tuned")]
+NAMES = [f"{p}+{c} {f}" for p, c, f in KEYS]
 
-df_a1 = pd.read_csv("results/ablation_cpu_quota.csv")
-df_a2 = pd.read_csv("results/ablation_controller_param.csv")
-df_a3 = pd.read_csv("results/ablation_multiseed.csv")
 
-for df in (df_a1, df_a2, df_a3):
-    df["pair"] = df["planner"] + "+" + df["controller"]
+def cell(frame, key, cond):
+    p, c, f = key
+    return frame[(frame.planner == p) & (frame.controller == c) & (frame.profile == f) & (frame.condition == cond)]
 
-plt.rcParams.update({
-    "font.size": 10,
-    "axes.titlesize": 11,
-    "axes.labelsize": 10,
-    "axes.spines.top": False,
-    "axes.spines.right": False,
-})
 
-fig, axes = plt.subplots(1, 3, figsize=(15, 4.6), dpi=200)
+def bars(file, title, a, b, legend, fmt, vmax=None):
+    vmax = vmax or max(a + b) * 1.02
+    h = 58 + 36 * len(NAMES)
+    s = (f'<svg xmlns="http://www.w3.org/2000/svg" width="700" height="{h}" viewBox="0 0 700 {h}" '
+         f'font-family="Segoe UI,Arial" font-size="11"><rect width="700" height="{h}" fill="#fff"/>'
+         f'<text x="10" y="18" font-size="14" font-weight="bold">{title}</text>')
+    for i, (n, col) in enumerate(zip(legend, (BLUE, ORANGE))):
+        s += f'<rect x="{170+i*200}" y="30" width="11" height="11" fill="{col}"/><text x="{187+i*200}" y="40">{n}</text>'
+    for i, name in enumerate(NAMES):
+        y = 54 + i * 36
+        s += f'<text x="162" y="{y+19}" text-anchor="end">{name}</text>'
+        for j, (v, col) in enumerate(((a[i], BLUE), (b[i], ORANGE))):
+            w = v / vmax * 475
+            s += f'<rect x="170" y="{y+j*16}" width="{w:.1f}" height="14" rx="3" fill="{col}"/>'
+            s += f'<text x="{176+w:.1f}" y="{y+j*16+11}">{fmt.format(v)}</text>'
+    open(f"figures/{file}.svg", "w", encoding="utf-8").write(s + "</svg>")
 
-# --- Panel A: A1 CPU Quota Ablation (35% vs 25%) ---
-ax = axes[0]
-pairs_order = ["NavFn+DWB", "NavFn+RPP", "Smac2D+DWB", "Smac2D+RPP"]
-x = np.arange(len(pairs_order))
-w = 0.36
-for i, quota in enumerate([35, 25]):
-    sub = df_a1[df_a1["cpu_quota"] == quota].groupby("pair")["mean_cpu_percent"]
-    means = [sub.mean()[p] for p in pairs_order]
-    stds = [sub.std()[p] for p in pairs_order]
-    ax.bar(x + (i - 0.5) * w, means, width=w, yerr=stds, capsize=3,
-           label=f"CPU quota {quota}%", color=["#2b6cb0", "#dd6b20"][i])
-ax.set_xticks(x)
-ax.set_xticklabels(pairs_order, rotation=18, ha="right")
-ax.set_ylabel("Mean CPU Usage (%)")
-ax.set_title("A1: CPU Quota Ablation (mean ± std)")
-ax.legend(frameon=False, fontsize=9)
-ax.grid(axis="y", linestyle="--", alpha=0.4)
 
-# --- Panel B: A2 RPP Lookahead Ablation (Clearance) ---
-ax = axes[1]
-rpp_pairs = ["NavFn+RPP", "Smac2D+RPP"]
-x2 = np.arange(len(rpp_pairs))
-for i, mode in enumerate(["baseline_lookahead", "tuned_lookahead"]):
-    sub = df_a2[df_a2["rpp_mode"] == mode].groupby("pair")["min_obstacle_dist_m"]
-    means = [sub.mean()[p] for p in rpp_pairs]
-    stds = [sub.std()[p] for p in rpp_pairs]
-    label = "Baseline lookahead" if mode == "baseline_lookahead" else "Tuned lookahead"
-    ax.bar(x2 + (i - 0.5) * w, means, width=w, yerr=stds, capsize=3,
-           label=label, color=["#718096", "#2f855a"][i])
-a2_base = df_a2[df_a2["rpp_mode"] == "baseline_lookahead"].sort_values(["map_name","route_id","pair","seed"])["min_obstacle_dist_m"].values
-a2_tune = df_a2[df_a2["rpp_mode"] == "tuned_lookahead"].sort_values(["map_name","route_id","pair","seed"])["min_obstacle_dist_m"].values
-_, p_a2 = stats.wilcoxon(a2_tune, a2_base)
-ax.set_xticks(x2)
-ax.set_xticklabels(rpp_pairs)
-ax.set_ylabel("Min Obstacle Distance (m)")
-ax.set_title(f"A2: RPP Param Ablation (Wilcoxon p={p_a2:.1e})")
-ax.legend(frameon=False, fontsize=9)
-ax.grid(axis="y", linestyle="--", alpha=0.4)
+def by_condition(metric):
+    src = d if metric in ("success", "mean_cpu_percent", "peak_ram_mb") else ok
+    agg = "sum" if metric == "success" else "mean"
+    return [[float(cell(src, k, c)[metric].agg(agg)) for k in KEYS] for c in ("static", "unmapped_obstacle")]
 
-# --- Panel C: A3 Multi-seed Default vs Tuned (Clearance) ---
-ax = axes[2]
-for i, prof in enumerate(["rpi4_default", "rpi4_tuned"]):
-    sub = df_a3[df_a3["profile"] == prof].groupby("pair")["min_obstacle_dist_m"]
-    means = [sub.mean()[p] for p in pairs_order]
-    stds = [sub.std()[p] for p in pairs_order]
-    ax.bar(x + (i - 0.5) * w, means, width=w, yerr=stds, capsize=3,
-           label=prof, color=["#a0aec0", "#3182ce"][i])
-a3_def = df_a3[df_a3["profile"] == "rpi4_default"].sort_values(["map_name","route_id","pair","seed"])["min_obstacle_dist_m"].values
-a3_tun = df_a3[df_a3["profile"] == "rpi4_tuned"].sort_values(["map_name","route_id","pair","seed"])["min_obstacle_dist_m"].values
-_, p_a3 = stats.wilcoxon(a3_tun, a3_def)
-ax.set_xticks(x)
-ax.set_xticklabels(pairs_order, rotation=18, ha="right")
-ax.set_ylabel("Min Obstacle Distance (m)")
-ax.set_title(f"A3: 5-Seed Stability (Wilcoxon p={p_a3:.1e})")
-ax.legend(frameon=False, fontsize=9)
-ax.grid(axis="y", linestyle="--", alpha=0.4)
 
-fig.suptitle("Week 3 Ablation & Robustness Results (5 seeds: 42, 101, 202, 303, 404)", fontweight="bold", y=1.02)
-plt.tight_layout()
-plt.savefig("figures/fig2_ablation.pdf", bbox_inches="tight")
-plt.savefig("figures/fig2_ablation.png", bbox_inches="tight")
-plt.close()
+COND = ("no obstacle", "unmapped obstacle")
+bars("fig1_success", "Drives that reached the goal (of 10)", *by_condition("success"), COND, "{:.0f}", 10)
+bars("fig2_ablation", "Profile default vs tuned: CPU, % of one core (no obstacle / obstacle)", *by_condition("mean_cpu_percent"), COND, "{:.0f}")
+bars("fig3_time", "Mean time to goal, s (successful drives)", *by_condition("time_to_goal_sec"), COND, "{:.0f}")
+bars("fig4_distance", "Closest lidar reading, m (successful drives)", *by_condition("min_obstacle_dist_m"), COND, "{:.2f}")
+bars("fig5_path", "Path length, m (successful drives)", *by_condition("path_length_m"), COND, "{:.1f}")
 
-print("Saved: figures/fig2_ablation.pdf, figures/fig2_ablation.png")
+lines = ["# Table 1: measured Nav2 results (Gazebo, 2-core x86 cloud machine, not a Raspberry Pi 4)", "",
+         "| Condition | Planner+Controller, profile | Reached | Time, s | Path, m | Min dist, m | CPU, % | RAM, MB |",
+         "|---|---|---|---|---|---|---|---|"]
+for cond in ("static", "unmapped_obstacle"):
+    for k, name in zip(KEYS, NAMES):
+        a, g = cell(d, k, cond), cell(ok, k, cond)
+        lines.append(f"| {cond} | {name} | {a.success.sum()}/10 | {g.time_to_goal_sec.mean():.1f} ± {g.time_to_goal_sec.std():.1f} | "
+                     f"{g.path_length_m.mean():.2f} | {g.min_obstacle_dist_m.mean():.3f} | {a.mean_cpu_percent.mean():.1f} | {a.peak_ram_mb.mean():.0f} |")
+open("figures/table1.md", "w", encoding="utf-8").write("\n".join(lines) + "\n")

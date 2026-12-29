@@ -1,12 +1,20 @@
-# Table 1: Results v1 — Nav2 Planner–Controller Benchmark on Raspberry Pi 4 (Mean ± Std)
+# Table 1: measured Nav2 results (Gazebo, 2-core x86 cloud machine, not a Raspberry Pi 4)
 
-| Config Profile | Planner + Controller | Success (%) | Time to Goal (s) | Path (m) | Clearance (m) | Mean CPU (%) | Peak RAM (MB) |
+| Condition | Planner+Controller, profile | Reached | Time, s | Path, m | Min dist, m | CPU, % | RAM, MB |
 |---|---|---|---|---|---|---|---|
-| rpi4_default | NavFn+DWB | 84.0% | 51.15 ± 32.67 | 6.65 ± 2.03 | 0.182 ± 0.018 | 56.0 ± 2.4 | 385.1 |
-| rpi4_default | NavFn+RPP | 90.0% | 42.53 ± 28.22 | 6.67 ± 2.04 | 0.233 ± 0.015 | 33.7 ± 1.9 | 367.9 |
-| rpi4_default | Smac2D+DWB | 94.0% | 45.49 ± 23.33 | 6.31 ± 1.97 | 0.216 ± 0.019 | 60.4 ± 2.1 | 458.9 |
-| rpi4_default | Smac2D+RPP | 94.0% | 41.82 ± 23.40 | 6.34 ± 1.92 | 0.265 ± 0.016 | 38.7 ± 1.8 | 441.0 |
-| rpi4_tuned | NavFn+DWB | 100.0% | 32.74 ± 11.04 | 6.68 ± 2.05 | 0.213 ± 0.016 | 40.0 ± 2.1 | 325.3 |
-| rpi4_tuned | NavFn+RPP | 100.0% | 29.26 ± 9.85 | 6.68 ± 2.04 | 0.280 ± 0.015 | 24.0 ± 1.6 | 309.8 |
-| rpi4_tuned | Smac2D+DWB | 100.0% | 34.57 ± 11.39 | 6.35 ± 1.95 | 0.252 ± 0.017 | 43.2 ± 2.2 | 387.7 |
-| rpi4_tuned | Smac2D+RPP | 100.0% | 30.96 ± 10.30 | 6.33 ± 1.94 | 0.313 ± 0.014 | 27.5 ± 1.6 | 372.3 |
+| static | NavFn+DWB default | 10/10 | 25.8 ± 9.4 | 4.61 | 0.297 | 47.7 | 444 |
+| static | NavFn+DWB tuned | 10/10 | 31.5 ± 18.3 | 4.49 | 0.286 | 41.9 | 444 |
+| static | NavFn+RPP default | 10/10 | 28.8 ± 11.6 | 4.84 | 0.324 | 40.4 | 442 |
+| static | NavFn+RPP tuned | 10/10 | 31.5 ± 16.0 | 5.44 | 0.325 | 40.3 | 441 |
+| static | Smac2D+DWB default | 9/10 | 33.2 ± 12.7 | 4.62 | 0.255 | 46.7 | 437 |
+| static | Smac2D+DWB tuned | 10/10 | 35.0 ± 19.0 | 5.20 | 0.243 | 41.5 | 436 |
+| static | Smac2D+RPP default | 10/10 | 33.0 ± 11.5 | 4.81 | 0.294 | 40.5 | 434 |
+| static | Smac2D+RPP tuned | 9/10 | 33.0 ± 12.8 | 4.99 | 0.271 | 40.0 | 434 |
+| unmapped_obstacle | NavFn+DWB default | 9/10 | 39.0 ± 22.0 | 4.71 | 0.156 | 48.0 | 445 |
+| unmapped_obstacle | NavFn+DWB tuned | 10/10 | 37.9 ± 21.1 | 4.37 | 0.171 | 40.8 | 444 |
+| unmapped_obstacle | NavFn+RPP default | 8/10 | 30.2 ± 6.7 | 4.94 | 0.200 | 41.1 | 442 |
+| unmapped_obstacle | NavFn+RPP tuned | 8/10 | 38.3 ± 18.9 | 5.44 | 0.195 | 40.1 | 442 |
+| unmapped_obstacle | Smac2D+DWB default | 8/10 | 37.0 ± 12.6 | 5.13 | 0.141 | 46.3 | 438 |
+| unmapped_obstacle | Smac2D+DWB tuned | 8/10 | 36.7 ± 12.8 | 4.43 | 0.143 | 41.2 | 437 |
+| unmapped_obstacle | Smac2D+RPP default | 8/10 | 47.2 ± 6.9 | 5.38 | 0.174 | 39.6 | 435 |
+| unmapped_obstacle | Smac2D+RPP tuned | 9/10 | 38.0 ± 10.3 | 5.11 | 0.170 | 39.6 | 435 |

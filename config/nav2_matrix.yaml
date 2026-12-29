@@ -7,7 +7,7 @@ experiment_matrix:
       allow_unknown: true
     local_controller:
       plugin: "dwb_core::DWBLocalPlanner"
-      max_vel_x: 0.26
+      max_vel_x: 0.22
       max_vel_theta: 1.0
       acc_lim_x: 2.5
       acc_lim_theta: 3.2
@@ -21,7 +21,7 @@ experiment_matrix:
       allow_unknown: true
     local_controller:
       plugin: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
-      desired_linear_vel: 0.26
+      desired_linear_vel: 0.22
       lookahead_dist: 0.6
       min_lookahead_dist: 0.3
       max_lookahead_dist: 0.9
@@ -38,7 +38,7 @@ experiment_matrix:
       motion_model_for_search: "MOORE"
     local_controller:
       plugin: "dwb_core::DWBLocalPlanner"
-      max_vel_x: 0.26
+      max_vel_x: 0.22
       max_vel_theta: 1.0
       acc_lim_x: 2.5
       acc_lim_theta: 3.2
@@ -54,7 +54,7 @@ experiment_matrix:
       motion_model_for_search: "MOORE"
     local_controller:
       plugin: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
-      desired_linear_vel: 0.26
+      desired_linear_vel: 0.22
       lookahead_dist: 0.6
       min_lookahead_dist: 0.3
       max_lookahead_dist: 0.9
