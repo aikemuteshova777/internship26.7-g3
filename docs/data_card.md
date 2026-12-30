@@ -1,6 +1,6 @@
 # Data card: Nav2 benchmark drives
 
-**Author:** Aike Muteshova (I33). **Collected:** 29–30 December 2026. **Source:** simulation (Gazebo Classic 11, ROS 2 Humble, TurtleBot3 Burger). No personal data, no physical robot.
+**Author:** Aike Muteshova (I33). **Collected:** 07–10 December 2026. **Source:** simulation (Gazebo Classic 11, ROS 2 Humble, TurtleBot3 Burger). No personal data, no physical robot.
 
 ## Machine
 Docker container (`ros:humble-ros-base`) in a GitHub Codespace, 2-core x86, container limit 2 CPUs (1 CPU for the `cpu1` set). Not a Raspberry Pi 4.
