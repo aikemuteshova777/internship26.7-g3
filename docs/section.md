@@ -89,3 +89,9 @@ Practical choice from these data: NavFn + RPP (lowest processor load together wi
 10. Maruyama, Kato, Azumi, 2016. Exploring the performance of ROS2. EMSOFT.
 11. Puck et al., 2021. Performance evaluation of real-time ROS2 robotic control in a time-synchronized distributed network. IEEE CASE.
 12. Zheng, 2017. ROS navigation tuning guide. arXiv:1706.09068.
+13. Lu, Hershberger, Smart, 2014. Layered costmaps for context-sensitive navigation. IROS.
+14. Koenig, Howard, 2004. Design and use paradigms for Gazebo, an open-source multi-robot simulator. IROS.
+15. Marder-Eppstein, Berger, Foote, Gerkey, Konolige, 2010. The Office Marathon: Robust navigation in an indoor office environment. ICRA.
+16. Fox, 2003. Adapting the sample size in particle filters through KLD-sampling. International Journal of Robotics Research 22.
+17. Perille, Truong, Xiao, Stone, 2020. Benchmarking metric ground navigation. SSRR.
+18. Macenski, Moore, Lu, Merzlyakov, Ferguson, 2023. From the desks of ROS maintainers: A survey of modern and capable mobile robotics algorithms in the robot operating system 2. Robotics and Autonomous Systems.
