@@ -22,8 +22,122 @@ import yaml
 OUT = "results/real"
 ROUTES = {
     "world_route_1": ((-2.0, -0.5, 0.0), (1.8, 0.8, 1.57)),
-    "world_route_2": ((1.8, 0.8, -1.57), (-1.5, 1.2, 3.14)),
+    "world_route_2": ((1.8, 0.8, 0.0), (-1.5, 1.2, 3.14)),
 }
+# Both routes stay inside the house and pass through doorways
+HOUSE_ROUTES = {
+    "house_route_1": ((-6.3, -2.5, 0.0), (-3.0, 3.0, 0.0)),
+    "house_route_2": ((3.5, 2.5, 0.0), (6.2, -3.0, -1.57)),
+}
+if os.environ.get("BENCH_MAP") == "house":
+    ROUTES = HOUSE_ROUTES
+# The spawn launch file always places the robot with heading 0, so AMCL must be told the same
+assert all(start[2] == 0.0 for start, _ in ROUTES.values()), "start heading must be 0"
+MAP = os.environ.get("BENCH_MAP", "world")
+RES, ORIGIN, SIZE = 0.05, (-10.0, -7.0), (400, 280)
+# Unmapped obstacle (x, y) for each map
+OBSTACLE_XY = {"world": (0.55, 0.55), "house": (-6.3, 0.51)}
+# the two house routes are far apart, so route 2 gets its own obstacle
+OBSTACLE_BY_ROUTE = {"house_route_2": (6.25, 0.17)}
+
+
+def house_grid():
+    """Occupancy grid from the collision boxes and cylinders of the house model."""
+    import xml.etree.ElementTree as ET
+    sdf = os.path.join(share("turtlebot3_gazebo"), "models", "turtlebot3_house", "model.sdf")
+    model = ET.parse(sdf).getroot().find("model")
+
+    def pose(e):
+        v = [float(x) for x in (e.findtext("pose") or "0 0 0 0 0 0").split()]
+        return v[0], v[1], v[2], v[5]
+
+    def chain(a, b):
+        c, s = math.cos(a[3]), math.sin(a[3])
+        return a[0] + c * b[0] - s * b[1], a[1] + s * b[0] + c * b[1], a[2] + b[2], a[3] + b[3]
+
+    grid = [bytearray(SIZE[0]) for _ in range(SIZE[1])]
+    skipped = 0
+    for link in model.iter("link"):
+        for col in link.findall("collision"):
+            x, y, z, yaw = chain(chain(pose(model), pose(link)), pose(col))
+            box, cyl = col.find("geometry/box"), col.find("geometry/cylinder")
+            if box is not None:
+                sx, sy, sz = [float(v) for v in box.findtext("size").split()]
+            elif cyl is not None:
+                sx = sy = 2 * float(cyl.findtext("radius"))
+                sz = float(cyl.findtext("length"))
+            else:
+                skipped += 1
+                continue
+            if not (z - sz / 2 <= 0.18 <= z + sz / 2):  # lidar height
+                continue
+            c, s = math.cos(yaw), math.sin(yaw)
+            reach = math.hypot(sx, sy) / 2 + RES
+            for j in range(max(0, int((y - reach - ORIGIN[1]) / RES)), min(SIZE[1], int((y + reach - ORIGIN[1]) / RES) + 1)):
+                for i in range(max(0, int((x - reach - ORIGIN[0]) / RES)), min(SIZE[0], int((x + reach - ORIGIN[0]) / RES) + 1)):
+                    dx, dy = ORIGIN[0] + (i + 0.5) * RES - x, ORIGIN[1] + (j + 0.5) * RES - y
+                    u, v = c * dx + s * dy, -s * dx + c * dy
+                    inside = (u * u + v * v <= (sx / 2 + RES / 2) ** 2) if cyl is not None else (
+                        abs(u) <= sx / 2 + RES / 2 and abs(v) <= sy / 2 + RES / 2)
+                    if inside:
+                        grid[j][i] = 1
+    print("house map built; collision shapes skipped (meshes):", skipped, flush=True)
+    return grid
+
+
+def house_path(grid, start, goal, clearance=0.18):
+    """Shortest grid path keeping the robot clear of obstacles, or None."""
+    from collections import deque
+    r = int(math.ceil(clearance / RES))
+    disc = [(a, b) for a in range(-r, r + 1) for b in range(-r, r + 1) if a * a + b * b <= r * r]
+    blocked = set((i + a, j + b) for j in range(SIZE[1]) for i in range(SIZE[0]) if grid[j][i] for a, b in disc)
+    cell = lambda p: (int((p[0] - ORIGIN[0]) / RES), int((p[1] - ORIGIN[1]) / RES))
+    s, g = cell(start), cell(goal)
+    if s in blocked or g in blocked:
+        return None
+    prev, q = {s: None}, deque([s])
+    while q:
+        c = q.popleft()
+        if c == g:
+            path = []
+            while c:
+                path.append(c)
+                c = prev[c]
+            return path[::-1]
+        for d in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            n = (c[0] + d[0], c[1] + d[1])
+            if 0 <= n[0] < SIZE[0] and 0 <= n[1] < SIZE[1] and n not in prev and n not in blocked:
+                prev[n] = c
+                q.append(n)
+    return None
+
+
+def prepare_house():
+    """Write house.pgm/house.yaml and check that both routes are open, with and without the obstacle."""
+    grid = house_grid()
+    paths = {}
+    for name, (start, goal) in HOUSE_ROUTES.items():
+        paths[name] = house_path(grid, start, goal)
+        print(name, "path cells:", None if paths[name] is None else len(paths[name]), flush=True)
+    if any(v is None for v in paths.values()):
+        sys.exit("A house route is blocked on the generated map; change HOUSE_ROUTES.")
+    with open(f"{OUT}/params/house.pgm", "wb") as f:
+        f.write(b"P5\n%d %d\n255\n" % SIZE)
+        for row in reversed(grid):
+            f.write(bytes(0 if v else 254 for v in row))
+    with open(f"{OUT}/params/house.yaml", "w") as f:
+        yaml.safe_dump({"image": "house.pgm", "resolution": RES, "origin": [ORIGIN[0], ORIGIN[1], 0.0],
+                        "negate": 0, "occupied_thresh": 0.65, "free_thresh": 0.25}, f)
+    # the unmapped obstacle must leave a way round on both routes
+    test = [bytearray(r) for r in grid]
+    for x, y in [OBSTACLE_XY["house"], *OBSTACLE_BY_ROUTE.values()]:
+        for b in range(-2, 3):
+            for a in range(-2, 3):
+                test[int((y - ORIGIN[1]) / RES) + b][int((x - ORIGIN[0]) / RES) + a] = 1
+    if not all(house_path(test, *HOUSE_ROUTES[n]) for n in HOUSE_ROUTES):
+        sys.exit("The unmapped obstacle blocks a house route.")
+
+
 PLANNERS = {
     "NavFn": {"plugin": "nav2_navfn_planner/NavfnPlanner", "tolerance": 0.25,
               "use_astar": False, "allow_unknown": True},
@@ -111,13 +225,18 @@ def drive(job):
     rclpy.init()
     sim = [Parameter("use_sim_time", Parameter.Type.BOOL, True)]
     node = rclpy.create_node("monitor", parameter_overrides=sim)
-    data = {"last": None, "length": 0.0, "clear": float("inf"), "on": False}
+    data = {"last": None, "length": 0.0, "clear": float("inf"), "on": False, "track": []}
 
     def on_odom(m):
         p = (m.pose.pose.position.x, m.pose.pose.position.y)
         if data["on"] and data["last"]:
             data["length"] += math.dist(p, data["last"])
         data["last"] = p
+        # keep the driven path for the animations
+        if data["on"]:
+            t = m.header.stamp.sec + m.header.stamp.nanosec / 1e9
+            if not data["track"] or t - data["track"][-1][0] >= 0.2:
+                data["track"].append((round(t, 2), round(p[0], 3), round(p[1], 3)))
 
     def on_scan(m):
         ranges = [r for r in m.ranges if m.range_min < r < m.range_max]
@@ -204,6 +323,7 @@ def drive(job):
         "planner_plugin": used_planner,
         "controller_plugin": used_controller,
     }
+    print("TRACK " + json.dumps(data["track"]), flush=True)
     print("RESULT " + json.dumps(result), flush=True)
 
 
@@ -212,13 +332,14 @@ def trial(job):
     tag = "_".join(str(job[k]) for k in ("condition", "planner", "controller", "profile", "route", "trial", "cpus"))
     params = make_params(job["planner"], job["controller"], job["profile"])
     start = ROUTES[job["route"]][0]
-    world = os.path.join(share("turtlebot3_gazebo"), "worlds", "turtlebot3_world.world")
-    nav_map = os.path.join(share("turtlebot3_navigation2"), "map", "map.yaml")
+    world = os.path.join(share("turtlebot3_gazebo"), "worlds", f"turtlebot3_{MAP}.world")
+    nav_map = (os.path.join(share("turtlebot3_navigation2"), "map", "map.yaml") if MAP == "world"
+               else os.path.abspath(f"{OUT}/params/house.yaml"))
     procs, result = [], {"status": "STARTUP_FAIL"}
     with open(f"{OUT}/logs/{tag}.log", "w") as log:
         try:
             procs.append(launch(["ros2", "launch", "gazebo_ros", "gzserver.launch.py", f"world:={world}"], log))
-            time.sleep(10)
+            time.sleep(20 if MAP == "house" else 10)
             procs.append(launch(["ros2", "launch", "turtlebot3_gazebo", "robot_state_publisher.launch.py",
                                  "use_sim_time:=true"], log))
             procs.append(launch(["ros2", "launch", "turtlebot3_gazebo", "spawn_turtlebot3.launch.py",
@@ -229,7 +350,8 @@ def trial(job):
                 with open(sdf, "w") as f:
                     f.write(OBSTACLE_SDF)
                 subprocess.run(["ros2", "run", "gazebo_ros", "spawn_entity.py", "-entity", "unmapped",
-                                "-file", sdf, "-x", "0.55", "-y", "0.55", "-z", "0.2"],
+                                "-file", sdf, "-x", str(OBSTACLE_BY_ROUTE.get(job["route"], OBSTACLE_XY[MAP])[0]),
+                                "-y", str(OBSTACLE_BY_ROUTE.get(job["route"], OBSTACLE_XY[MAP])[1]), "-z", "0.2"],
                                stdout=log, stderr=log, timeout=60, check=True)
             procs.append(launch(["ros2", "launch", "nav2_bringup", "bringup_launch.py", f"map:={nav_map}",
                                  f"params_file:={params}", "use_sim_time:=True", "autostart:=True",
@@ -278,9 +400,15 @@ def main():
     os.makedirs(f"{OUT}/logs", exist_ok=True)
     cpus = os.environ.get("BENCH_CPUS", "2")
     condition = "unmapped_obstacle" if args.mode == "main2" else "static"
-    raw = f"{OUT}/{args.mode}_raw.csv"
+    suffix = "" if MAP == "world" else "_" + MAP
+    # keep CPU-limited runs in their own files
+    if os.environ.get("BENCH_TAG"):
+        suffix += "_" + os.environ["BENCH_TAG"]
+    if MAP == "house":
+        prepare_house()
+    raw = f"{OUT}/{args.mode}{suffix}_raw.csv"
 
-    jobs = [{"map": "turtlebot3_world", "route": route, "planner": p, "controller": c, "profile": prof,
+    jobs = [{"map": f"turtlebot3_{MAP}", "route": route, "planner": p, "controller": c, "profile": prof,
              "condition": condition, "cpus": cpus, "trial": n}
             for n in range(1, args.trials + 1) for route in ROUTES for p, c in PAIRS for prof in PROFILES]
     if args.mode == "test":
@@ -308,7 +436,7 @@ def main():
             print("   ->", row["status"], row.get("time_to_goal_sec", ""), "s", flush=True)
 
     if args.mode != "test":
-        target = f"{OUT}/{'main_1' if args.mode == 'main1' else 'main_2'}.csv"
+        target = f"{OUT}/{'main_1' if args.mode == 'main1' else 'main_2'}{suffix}.csv"
         export_long(raw, target, condition)
         print("saved", raw, "and", target)
 

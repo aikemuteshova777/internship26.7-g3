@@ -20,7 +20,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 EOF
 
 docker run --rm --cpus="$CPUS" --shm-size=1g \
-  -e BENCH_CPUS="$CPUS" -e TURTLEBOT3_MODEL=burger \
+  -e BENCH_CPUS="$CPUS" -e TURTLEBOT3_MODEL=burger -e BENCH_MAP="${BENCH_MAP:-world}" -e BENCH_TAG="${BENCH_TAG:-}" \
   -v "$DIR":/work -w /work nav2bench bash -c '
     source /opt/ros/humble/setup.bash
     source /usr/share/gazebo/setup.sh

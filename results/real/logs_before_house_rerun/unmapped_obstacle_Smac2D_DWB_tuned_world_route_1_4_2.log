@@ -1,0 +1,567 @@
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-29-10-22-01-554173-8ba6b262e972-15447
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [15448]
+[gzserver-1] ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+[gzserver-1] ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+[gzserver-1] ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+[gzserver-1] ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+[gzserver-1] ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+[gzserver-1] ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+[gzserver-1] ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+[gzserver-1] ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+[gzserver-1] AL lib: (EE) ALCplaybackAlsa_open: Could not open playback device 'default': No such file or directory
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-29-10-22-11-668609-8ba6b262e972-15480
+[INFO] [launch]: Default logging verbosity is set to INFO
+urdf_file_name : turtlebot3_burger.urdf
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-29-10-22-11-704842-8ba6b262e972-15481
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [15482]
+[INFO] [spawn_entity.py-1]: process started with pid [15484]
+[robot_state_publisher-1] [INFO] [1798539731.858391025] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-1] [INFO] [1798539731.858543760] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-1] [INFO] [1798539731.858559269] [robot_state_publisher]: got segment base_scan
+[robot_state_publisher-1] [INFO] [1798539731.858569278] [robot_state_publisher]: got segment caster_back_link
+[robot_state_publisher-1] [INFO] [1798539731.858913721] [robot_state_publisher]: got segment imu_link
+[robot_state_publisher-1] [INFO] [1798539731.858938337] [robot_state_publisher]: got segment wheel_left_link
+[robot_state_publisher-1] [INFO] [1798539731.858948616] [robot_state_publisher]: got segment wheel_right_link
+[spawn_entity.py-1] [INFO] [1798539732.175855416] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-1] [INFO] [1798539732.176598162] [spawn_entity]: Loading entity XML from file /opt/ros/humble/share/turtlebot3_gazebo/models/turtlebot3_burger/model.sdf
+[spawn_entity.py-1] [INFO] [1798539732.177936279] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-1] [INFO] [1798539732.178851297] [spawn_entity]: Waiting for service /spawn_entity
+[spawn_entity.py-1] [INFO] [1798539734.686422339] [spawn_entity]: Calling service /spawn_entity
+[gzserver-1] [INFO] [1798539735.013443975] [turtlebot3_imu]: <initial_orientation_as_reference> is unset, using default value of false to comply with REP 145 (world as orientation reference)
+[spawn_entity.py-1] [INFO] [1798539735.151649812] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [burger]
+[gzserver-1] [INFO] [1798539735.263872546] [turtlebot3_diff_drive]: Wheel pair 1 separation set to [0.160000m]
+[gzserver-1] [INFO] [1798539735.263941404] [turtlebot3_diff_drive]: Wheel pair 1 diameter set to [0.066000m]
+[gzserver-1] [INFO] [1798539735.266404110] [turtlebot3_diff_drive]: Subscribed to [/cmd_vel]
+[gzserver-1] [INFO] [1798539735.268790533] [turtlebot3_diff_drive]: Advertise odometry on [/odom]
+[gzserver-1] [INFO] [1798539735.272115127] [turtlebot3_diff_drive]: Publishing odom transforms between [odom] and [base_footprint]
+[gzserver-1] [INFO] [1798539735.285142538] [turtlebot3_joint_state]: Going to publish joint [wheel_left_joint]
+[gzserver-1] [INFO] [1798539735.285185398] [turtlebot3_joint_state]: Going to publish joint [wheel_right_joint]
+[INFO] [spawn_entity.py-1]: process has finished cleanly [pid 15484]
+[INFO] [1798539739.846720992] [spawn_entity]: Spawn Entity started
+[INFO] [1798539739.847489225] [spawn_entity]: Loading entity XML from file /work/results/real/params/obstacle.sdf
+[INFO] [1798539739.848614285] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[INFO] [1798539739.849756930] [spawn_entity]: Waiting for service /spawn_entity
+[INFO] [1798539739.865343386] [spawn_entity]: Calling service /spawn_entity
+[INFO] [1798539739.939233764] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [unmapped]
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-29-10-22-20-374019-8ba6b262e972-15523
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_server-1]: process started with pid [15524]
+[INFO] [amcl-2]: process started with pid [15526]
+[INFO] [lifecycle_manager-3]: process started with pid [15528]
+[INFO] [controller_server-4]: process started with pid [15530]
+[INFO] [smoother_server-5]: process started with pid [15532]
+[INFO] [planner_server-6]: process started with pid [15534]
+[INFO] [behavior_server-7]: process started with pid [15536]
+[INFO] [bt_navigator-8]: process started with pid [15538]
+[INFO] [waypoint_follower-9]: process started with pid [15540]
+[INFO] [velocity_smoother-10]: process started with pid [15542]
+[INFO] [lifecycle_manager-11]: process started with pid [15544]
+[amcl-2] [INFO] [1798539741.286157993] [amcl]: 
+[amcl-2] 	amcl lifecycle node launched. 
+[amcl-2] 	Waiting on external lifecycle transitions to activate
+[amcl-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-2] [INFO] [1798539741.298856830] [amcl]: Creating
+[lifecycle_manager-3] [INFO] [1798539741.309233905] [lifecycle_manager_localization]: Creating
+[controller_server-4] [INFO] [1798539741.326889665] [controller_server]: 
+[controller_server-4] 	controller_server lifecycle node launched. 
+[controller_server-4] 	Waiting on external lifecycle transitions to activate
+[controller_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-11] [INFO] [1798539741.335758115] [lifecycle_manager_navigation]: Creating
+[controller_server-4] [INFO] [1798539741.358720946] [controller_server]: Creating controller server
+[velocity_smoother-10] [INFO] [1798539741.367612195] [velocity_smoother]: 
+[velocity_smoother-10] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-10] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-11] [INFO] [1798539741.387902830] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[lifecycle_manager-3] [INFO] [1798539741.390772638] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[planner_server-6] [INFO] [1798539741.424898892] [planner_server]: 
+[planner_server-6] 	planner_server lifecycle node launched. 
+[planner_server-6] 	Waiting on external lifecycle transitions to activate
+[planner_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-6] [INFO] [1798539741.462457029] [planner_server]: Creating
+[smoother_server-5] [INFO] [1798539741.501339759] [smoother_server]: 
+[smoother_server-5] 	smoother_server lifecycle node launched. 
+[smoother_server-5] 	Waiting on external lifecycle transitions to activate
+[smoother_server-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-5] [INFO] [1798539741.531899968] [smoother_server]: Creating smoother server
+[waypoint_follower-9] [INFO] [1798539741.533015800] [waypoint_follower]: 
+[waypoint_follower-9] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-9] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-9] [INFO] [1798539741.543407722] [waypoint_follower]: Creating
+[map_server-1] [INFO] [1798539741.551025819] [map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1798539741.551142857] [map_server]: Creating
+[behavior_server-7] [INFO] [1798539741.558877418] [behavior_server]: 
+[behavior_server-7] 	behavior_server lifecycle node launched. 
+[behavior_server-7] 	Waiting on external lifecycle transitions to activate
+[behavior_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-3] [INFO] [1798539741.571610742] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-3] [INFO] [1798539741.571712232] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-1] [INFO] [1798539741.573303171] [map_server]: Configuring
+[map_server-1] [INFO] [1798539741.573360818] [map_io]: Loading yaml file: /opt/ros/humble/share/turtlebot3_navigation2/map/map.yaml
+[map_server-1] [INFO] [1798539741.576866170] [map_io]: resolution: 0.05
+[map_server-1] [INFO] [1798539741.576884434] [map_io]: origin[0]: -10
+[map_server-1] [INFO] [1798539741.576894122] [map_io]: origin[1]: -10
+[map_server-1] [INFO] [1798539741.576902698] [map_io]: origin[2]: 0
+[map_server-1] [INFO] [1798539741.576912646] [map_io]: free_thresh: 0.196
+[map_server-1] [INFO] [1798539741.576921914] [map_io]: occupied_thresh: 0.65
+[map_server-1] [INFO] [1798539741.576931622] [map_io]: mode: trinary
+[map_server-1] [INFO] [1798539741.576940398] [map_io]: negate: 0
+[map_server-1] [INFO] [1798539741.578162238] [map_io]: Loading image_file: /opt/ros/humble/share/turtlebot3_navigation2/map/map.pgm
+[controller_server-4] [INFO] [1798539741.577284300] [local_costmap.local_costmap]: 
+[controller_server-4] 	local_costmap lifecycle node launched. 
+[controller_server-4] 	Waiting on external lifecycle transitions to activate
+[controller_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-4] [INFO] [1798539741.579725455] [local_costmap.local_costmap]: Creating Costmap
+[bt_navigator-8] [INFO] [1798539741.604617854] [bt_navigator]: 
+[bt_navigator-8] 	bt_navigator lifecycle node launched. 
+[bt_navigator-8] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-8] [INFO] [1798539741.604776851] [bt_navigator]: Creating
+[planner_server-6] [INFO] [1798539741.640609191] [global_costmap.global_costmap]: 
+[planner_server-6] 	global_costmap lifecycle node launched. 
+[planner_server-6] 	Waiting on external lifecycle transitions to activate
+[planner_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-6] [INFO] [1798539741.641432137] [global_costmap.global_costmap]: Creating Costmap
+[lifecycle_manager-11] [INFO] [1798539741.656303415] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-11] [INFO] [1798539741.656354561] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-4] [INFO] [1798539741.661459540] [controller_server]: Configuring controller interface
+[controller_server-4] [INFO] [1798539741.661603409] [controller_server]: getting goal checker plugins..
+[controller_server-4] [INFO] [1798539741.661698957] [controller_server]: Controller frequency set to 10.0000Hz
+[controller_server-4] [INFO] [1798539741.661740094] [local_costmap.local_costmap]: Configuring
+[controller_server-4] [INFO] [1798539741.695039855] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[controller_server-4] [INFO] [1798539741.719562337] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[map_server-1] [INFO] [1798539741.740495320] [map_io]: Read map /opt/ros/humble/share/turtlebot3_navigation2/map/map.pgm: 384 X 384 map @ 0.05 m/cell
+[controller_server-4] [INFO] [1798539741.745545695] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[controller_server-4] [INFO] [1798539741.745574558] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-4] [INFO] [1798539741.756288963] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-4] [INFO] [1798539741.795549214] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-4] [INFO] [1798539741.796207432] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-4] [INFO] [1798539741.796395563] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[lifecycle_manager-3] [INFO] [1798539741.807392227] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-2] [INFO] [1798539741.807684663] [amcl]: Configuring
+[amcl-2] [INFO] [1798539741.807847978] [amcl]: initTransforms
+[controller_server-4] [INFO] [1798539741.807851942] [controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[controller_server-4] [INFO] [1798539741.814403110] [controller_server]: Setting transform_tolerance to 0.200000
+[controller_server-4] [INFO] [1798539741.870239156] [controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[controller_server-4] [INFO] [1798539741.876774793] [controller_server]: Critic plugin initialized
+[controller_server-4] [INFO] [1798539741.876874218] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[controller_server-4] [INFO] [1798539741.877166363] [controller_server]: Critic plugin initialized
+[controller_server-4] [INFO] [1798539741.877258586] [controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[controller_server-4] [INFO] [1798539741.877382777] [controller_server]: Critic plugin initialized
+[controller_server-4] [INFO] [1798539741.877458268] [controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[amcl-2] [INFO] [1798539741.882284271] [amcl]: initPubSub
+[amcl-2] [INFO] [1798539741.896462259] [amcl]: Subscribed to map topic.
+[controller_server-4] [INFO] [1798539741.897380195] [controller_server]: Critic plugin initialized
+[controller_server-4] [INFO] [1798539741.897476504] [controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[controller_server-4] [INFO] [1798539741.897693560] [controller_server]: Critic plugin initialized
+[controller_server-4] [INFO] [1798539741.897777216] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[controller_server-4] [INFO] [1798539741.905967760] [controller_server]: Critic plugin initialized
+[controller_server-4] [INFO] [1798539741.906848574] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[controller_server-4] [INFO] [1798539741.912493488] [controller_server]: Critic plugin initialized
+[controller_server-4] [INFO] [1798539741.912524105] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-3] [INFO] [1798539741.933475503] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-1] [INFO] [1798539741.933701083] [map_server]: Activating
+[map_server-1] [INFO] [1798539741.934139321] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-2] [INFO] [1798539741.935070366] [amcl]: Received a 384 X 384 map @ 0.050 m/pix
+[lifecycle_manager-11] [INFO] [1798539741.966603039] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-5] [INFO] [1798539741.968528602] [smoother_server]: Configuring smoother server
+[smoother_server-5] [INFO] [1798539742.041577563] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-5] [INFO] [1798539742.049934468] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-11] [INFO] [1798539742.068450160] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-6] [INFO] [1798539742.068749085] [planner_server]: Configuring
+[planner_server-6] [INFO] [1798539742.068797566] [global_costmap.global_costmap]: Configuring
+[lifecycle_manager-3] [INFO] [1798539742.069697645] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-3] [INFO] [1798539742.069734454] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-2] [INFO] [1798539742.071273747] [amcl]: Activating
+[amcl-2] [INFO] [1798539742.071327697] [amcl]: Creating bond (amcl) to lifecycle manager.
+[planner_server-6] [INFO] [1798539742.096964909] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-6] [INFO] [1798539742.109260674] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-6] [INFO] [1798539742.114640935] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-6] [INFO] [1798539742.114688143] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-6] [INFO] [1798539742.115010634] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-6] [INFO] [1798539742.124947471] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-6] [INFO] [1798539742.124977487] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-6] [INFO] [1798539742.125480856] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-6] [INFO] [1798539742.154113989] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 384 X 384 at 0.050000 m/pix
+[planner_server-6] [INFO] [1798539742.165866971] [planner_server]: Created global planner plugin GridBased of type nav2_smac_planner/SmacPlanner2D
+[planner_server-6] [INFO] [1798539742.165921423] [planner_server]: Configuring GridBased of type SmacPlanner2D
+[planner_server-6] [INFO] [1798539742.177448470] [planner_server]: Configured plugin GridBased of type SmacPlanner2D with tolerance 0.25, maximum iterations 1000000, max on approach iterations 1000, and allowing unknown traversal.
+[planner_server-6] [INFO] [1798539742.177483355] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-3] [INFO] [1798539742.183562593] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-3] [INFO] [1798539742.183608839] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-3] [INFO] [1798539742.183626843] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[lifecycle_manager-11] [INFO] [1798539742.208203005] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-7] [INFO] [1798539742.209228519] [behavior_server]: Configuring
+[amcl-2] [INFO] [1798539742.221692077] [amcl]: createLaserObject
+[behavior_server-7] [INFO] [1798539742.239214676] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-7] [INFO] [1798539742.242634157] [behavior_server]: Configuring spin
+[behavior_server-7] [INFO] [1798539742.263622381] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-7] [INFO] [1798539742.265517217] [behavior_server]: Configuring backup
+[behavior_server-7] [INFO] [1798539742.278950845] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-7] [INFO] [1798539742.280605924] [behavior_server]: Configuring drive_on_heading
+[behavior_server-7] [INFO] [1798539742.295337094] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[behavior_server-7] [INFO] [1798539742.299208308] [behavior_server]: Configuring assisted_teleop
+[behavior_server-7] [INFO] [1798539742.319096314] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-7] [INFO] [1798539742.321155407] [behavior_server]: Configuring wait
+[lifecycle_manager-11] [INFO] [1798539742.338150482] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-8] [INFO] [1798539742.338456092] [bt_navigator]: Configuring
+[lifecycle_manager-11] [INFO] [1798539742.506186302] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-9] [INFO] [1798539742.506683811] [waypoint_follower]: Configuring
+[waypoint_follower-9] [INFO] [1798539742.537426821] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-11] [INFO] [1798539742.541052279] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-10] [INFO] [1798539742.541503127] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-11] [INFO] [1798539742.554131954] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-4] [INFO] [1798539742.554325589] [controller_server]: Activating
+[controller_server-4] [INFO] [1798539742.554371314] [local_costmap.local_costmap]: Activating
+[controller_server-4] [INFO] [1798539742.554391532] [local_costmap.local_costmap]: Checking transform
+[controller_server-4] [INFO] [1798539742.554735954] [local_costmap.local_costmap]: start
+[controller_server-4] [INFO] [1798539742.907471225] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1798539743.021763417] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-11] [INFO] [1798539743.021820082] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-5] [INFO] [1798539743.022690847] [smoother_server]: Activating
+[smoother_server-5] [INFO] [1798539743.022740500] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1798539743.145076343] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-11] [INFO] [1798539743.145136344] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-6] [INFO] [1798539743.145868441] [planner_server]: Activating
+[planner_server-6] [INFO] [1798539743.145921570] [global_costmap.global_costmap]: Activating
+[planner_server-6] [INFO] [1798539743.145943140] [global_costmap.global_costmap]: Checking transform
+[planner_server-6] [INFO] [1798539743.145975510] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798539743.646019779] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1798539744.061221495] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1798539744.146028982] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798539744.646031493] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798539745.146050688] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798539745.646042589] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798539746.146030162] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1798539746.298237074] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1798539746.646039535] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798539747.146101337] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798539747.646031663] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798539748.146044543] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1798539748.520096843] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1798539748.646029962] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798539749.146038614] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798539749.646031527] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798539750.146031833] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798539750.646048658] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1798539750.743820674] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1798539751.146002070] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798539751.646030149] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798539752.146154286] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798539752.646373001] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [INFO] [1798539752.710303652] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1798539752.710369355] [amcl]: Setting pose (28.600000): -2.000 -0.500 -0.000
+[planner_server-6] [INFO] [1798539753.146121314] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 29.044000 but the earliest data is at time 29.755000, when looking up transform from frame [base_link] to frame [map]
+[planner_server-6] [INFO] [1798539753.646105801] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 29.520000 but the earliest data is at time 29.755000, when looking up transform from frame [base_link] to frame [map]
+[planner_server-6] [INFO] [1798539754.146120999] [global_costmap.global_costmap]: start
+[amcl-2] [INFO] [1798539754.724719518] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1798539754.724776204] [amcl]: Setting pose (30.400000): -2.000 -0.500 -0.000
+[amcl-2] [INFO] [1798539754.727908910] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1798539754.727939337] [amcl]: Setting pose (30.400000): -2.000 -0.500 -0.000
+[amcl-2] [INFO] [1798539754.730881818] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1798539754.730912655] [amcl]: Setting pose (30.400000): -2.000 -0.500 -0.000
+[planner_server-6] [INFO] [1798539755.197536658] [planner_server]: Activating plugin GridBased of type SmacPlanner2D
+[planner_server-6] [INFO] [1798539755.204295267] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1798539755.318681575] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-11] [INFO] [1798539755.319269773] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-7] [INFO] [1798539755.320060318] [behavior_server]: Activating
+[behavior_server-7] [INFO] [1798539755.320102536] [behavior_server]: Activating spin
+[behavior_server-7] [INFO] [1798539755.320120771] [behavior_server]: Activating backup
+[behavior_server-7] [INFO] [1798539755.320134226] [behavior_server]: Activating drive_on_heading
+[behavior_server-7] [INFO] [1798539755.320147390] [behavior_server]: Activating assisted_teleop
+[behavior_server-7] [INFO] [1798539755.320159894] [behavior_server]: Activating wait
+[behavior_server-7] [INFO] [1798539755.320177066] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1798539755.441955050] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-11] [INFO] [1798539755.442008470] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-8] [INFO] [1798539755.442927191] [bt_navigator]: Activating
+[bt_navigator-8] [INFO] [1798539755.622168065] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1798539755.732098450] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-11] [INFO] [1798539755.732155457] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-9] [INFO] [1798539755.732619600] [waypoint_follower]: Activating
+[waypoint_follower-9] [INFO] [1798539755.732698948] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1798539755.851977198] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-11] [INFO] [1798539755.852029625] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-10] [INFO] [1798539755.852835769] [velocity_smoother]: Activating
+[velocity_smoother-10] [INFO] [1798539755.852919977] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1798539755.975465507] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-11] [INFO] [1798539755.975520580] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-11] [INFO] [1798539755.975537151] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[bt_navigator-8] [INFO] [1798539761.912551115] [bt_navigator]: Begin navigating from current location (-2.00, -0.50) to (1.80, 0.80)
+[controller_server-4] [INFO] [1798539761.933551868] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1798539761.934471474] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-4] [INFO] [1798539763.034874997] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798539764.034780413] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798539765.034840981] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798539766.134840042] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798539767.136801041] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798539768.140483117] [controller_server]: Passing new path to controller.
+[bt_navigator-8] [WARN] [1798539768.654710794] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [INFO] [1798539769.134885210] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798539770.234845389] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798539771.235040275] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798539772.234873429] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798539773.334772474] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798539774.334776961] [controller_server]: Passing new path to controller.
+[bt_navigator-8] [WARN] [1798539774.933886229] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [INFO] [1798539775.334819015] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798539776.334774654] [controller_server]: Passing new path to controller.
+[planner_server-6] [WARN] [1798539777.325051241] [planner_server]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[planner_server-6] [WARN] [1798539777.325127794] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (1.80, 0.80)
+[planner_server-6] [WARN] [1798539777.325147290] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-4] [ERROR] [1798539777.338795149] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539777.338851715] [DWBLocalPlanner]: 0.56: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [ERROR] [1798539777.338868596] [DWBLocalPlanner]: 0.44: Oscillation/Trajectory is oscillating.
+[controller_server-4] [WARN] [1798539777.338943045] [controller_server]: No valid trajectories out of 159! 
+[planner_server-6] [INFO] [1798539777.343343393] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[controller_server-4] [ERROR] [1798539777.438179141] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539777.438218725] [DWBLocalPlanner]: 0.56: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [ERROR] [1798539777.438229695] [DWBLocalPlanner]: 0.44: Oscillation/Trajectory is oscillating.
+[controller_server-4] [WARN] [1798539777.438269239] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539777.538113997] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539777.538165433] [DWBLocalPlanner]: 0.56: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [ERROR] [1798539777.538179950] [DWBLocalPlanner]: 0.44: Oscillation/Trajectory is oscillating.
+[controller_server-4] [WARN] [1798539777.538234141] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539777.638813914] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539777.638859219] [DWBLocalPlanner]: 0.56: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [ERROR] [1798539777.638874157] [DWBLocalPlanner]: 0.44: Oscillation/Trajectory is oscillating.
+[controller_server-4] [WARN] [1798539777.638929701] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539777.638976969] [controller_server]: Controller patience exceeded
+[controller_server-4] [WARN] [1798539777.639060645] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1798539777.653053310] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-4] [INFO] [1798539777.659418856] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [ERROR] [1798539777.659477255] [controller_server]: Invalid path, Path is empty.
+[controller_server-4] [WARN] [1798539777.660747235] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-8] [ERROR] [1798539777.696842482] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for compute_path_to_pose in node halt!
+[controller_server-4] [INFO] [1798539777.697434377] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-6] [INFO] [1798539777.697933629] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-8] [WARN] [1798539777.699110795] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-6] [WARN] [1798539778.156463907] [planner_server]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[planner_server-6] [WARN] [1798539778.156523809] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (1.80, 0.80)
+[planner_server-6] [WARN] [1798539778.156543536] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-6] [INFO] [1798539778.179319512] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-6] [WARN] [1798539779.151099722] [planner_server]: GridBased: failed to create plan, invalid use: Starting point in lethal space! Cannot create feasible plan..
+[planner_server-6] [WARN] [1798539779.151158131] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (1.80, 0.80)
+[planner_server-6] [WARN] [1798539779.151175343] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-7] [INFO] [1798539779.179453113] [behavior_server]: Running spin
+[behavior_server-7] [INFO] [1798539779.179639190] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-7] [WARN] [1798539779.485157792] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-7] [WARN] [1798539779.485204349] [behavior_server]: spin failed
+[behavior_server-7] [WARN] [1798539779.485223455] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[behavior_server-7] [INFO] [1798539779.510523494] [behavior_server]: Running wait
+[behavior_server-7] [INFO] [1798539784.810745646] [behavior_server]: wait completed successfully
+[controller_server-4] [INFO] [1798539784.861883084] [controller_server]: Received a goal, begin computing control effort.
+[bt_navigator-8] [WARN] [1798539784.873285613] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [ERROR] [1798539784.874100123] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539784.874147331] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539784.874215368] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539784.964567171] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539784.964925954] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539784.964991426] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539785.068497610] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539785.068549457] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539785.068623105] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539785.173500004] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539785.173558603] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539785.173626159] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539785.264612971] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539785.265028957] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539785.265098056] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539785.364891061] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539785.364940523] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539785.364998401] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539785.365035921] [controller_server]: Controller patience exceeded
+[controller_server-4] [WARN] [1798539785.365085193] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1798539785.379358749] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-4] [INFO] [1798539785.381049775] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [ERROR] [1798539785.565593554] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539785.565691206] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539785.565803476] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [WARN] [1798539785.566003489] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[controller_server-4] [ERROR] [1798539785.573382730] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539785.573422614] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539785.573480021] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539785.584384493] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539785.584413858] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539785.584450547] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539785.683813786] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539785.683870051] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539785.683925976] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539785.784455535] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539785.784514445] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539785.784571411] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539785.784610985] [controller_server]: Controller patience exceeded
+[controller_server-4] [WARN] [1798539785.784836516] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-7] [INFO] [1798539785.799707427] [behavior_server]: Running backup
+[behavior_server-7] [INFO] [1798539785.799879678] [behavior_server]: DriveOnHeading: no acceleration or deceleration limits set
+[behavior_server-7] [WARN] [1798539785.799980677] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-7] [WARN] [1798539785.799997288] [behavior_server]: backup failed
+[behavior_server-7] [WARN] [1798539785.800012116] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1798539785.830522621] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-6] [INFO] [1798539785.832820420] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-8] [WARN] [1798539785.839820075] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[planner_server-6] [WARN] [1798539786.148392723] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 3.3333 Hz
+[controller_server-4] [INFO] [1798539786.160128623] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [ERROR] [1798539786.164732314] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539786.165506990] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539786.165560029] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539786.266510096] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539786.266570599] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539786.266629839] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539786.369184789] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539786.369238198] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539786.369353163] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539786.464519444] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539786.464575258] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539786.464645349] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539786.564159634] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539786.564209597] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539786.564264800] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539786.564304063] [controller_server]: Controller patience exceeded
+[controller_server-4] [WARN] [1798539786.564405021] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1798539786.579369704] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-4] [INFO] [1798539786.580916500] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [ERROR] [1798539786.895242628] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539786.895311166] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539786.895373964] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [WARN] [1798539786.895486934] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[controller_server-4] [ERROR] [1798539786.903876059] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539786.903907368] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539786.903962741] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539787.010195857] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539787.010247363] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539787.010308708] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539787.010710598] [controller_server]: Controller patience exceeded
+[controller_server-4] [WARN] [1798539787.010805394] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-7] [INFO] [1798539787.031710803] [behavior_server]: Running spin
+[behavior_server-7] [INFO] [1798539787.031796293] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-7] [WARN] [1798539787.433796463] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-7] [WARN] [1798539787.433857267] [behavior_server]: spin failed
+[behavior_server-7] [WARN] [1798539787.433872836] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[behavior_server-7] [INFO] [1798539787.459746599] [behavior_server]: Running wait
+[behavior_server-7] [INFO] [1798539792.759913575] [behavior_server]: wait completed successfully
+[controller_server-4] [INFO] [1798539792.809930482] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [ERROR] [1798539792.817067160] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539792.817429426] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539792.817493015] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539792.913441956] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539792.913490366] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539792.913545199] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539793.014397020] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539793.014447714] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539793.014507406] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539793.114076563] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539793.114122529] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539793.114179936] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539793.222403733] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539793.222452204] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539793.222509631] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539793.317183463] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539793.317236091] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539793.317292827] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539793.317325027] [controller_server]: Controller patience exceeded
+[controller_server-4] [WARN] [1798539793.317368088] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1798539793.331726192] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-4] [INFO] [1798539793.332978789] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [ERROR] [1798539793.566046289] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539793.566100690] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539793.566151055] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [WARN] [1798539793.566865788] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[controller_server-4] [ERROR] [1798539793.570821179] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539793.570856606] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539793.570914444] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539793.678973023] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539793.683757311] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539793.683833483] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539793.683875482] [controller_server]: Controller patience exceeded
+[controller_server-4] [WARN] [1798539793.683934031] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-7] [INFO] [1798539793.702121130] [behavior_server]: Running backup
+[behavior_server-7] [WARN] [1798539793.703298798] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-7] [WARN] [1798539793.703328543] [behavior_server]: backup failed
+[behavior_server-7] [WARN] [1798539793.703343110] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1798539793.731265537] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-6] [INFO] [1798539793.733439440] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-6] [WARN] [1798539794.156746599] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 2.5000 Hz
+[controller_server-4] [INFO] [1798539794.169532272] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [ERROR] [1798539794.173210986] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539794.173260469] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539794.173324609] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539794.272979676] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539794.273026774] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539794.273083480] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539794.372815491] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539794.372865584] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539794.372924033] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539794.473858609] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539794.473917999] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539794.473976539] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539794.573141392] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539794.573191826] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539794.573248401] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539794.573284599] [controller_server]: Controller patience exceeded
+[controller_server-4] [WARN] [1798539794.573334452] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-4] [INFO] [1798539794.590068099] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-4] [INFO] [1798539794.592121751] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [ERROR] [1798539794.899095709] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539794.899270305] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539794.899335246] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [WARN] [1798539794.901167024] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[controller_server-4] [ERROR] [1798539794.918931384] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539794.918968493] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539794.919084200] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539795.026279458] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539795.026331685] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539795.026389132] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539795.026425360] [controller_server]: Controller patience exceeded
+[controller_server-4] [WARN] [1798539795.031839461] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-7] [INFO] [1798539795.050379261] [behavior_server]: Running spin
+[behavior_server-7] [INFO] [1798539795.050460152] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-7] [WARN] [1798539796.350812802] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-7] [WARN] [1798539796.350862315] [behavior_server]: spin failed
+[behavior_server-7] [WARN] [1798539796.350876321] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[behavior_server-7] [INFO] [1798539796.379533903] [behavior_server]: Running wait
+[bt_navigator-8] [WARN] [1798539796.960782848] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[behavior_server-7] [INFO] [1798539801.779857772] [behavior_server]: wait completed successfully
+[controller_server-4] [INFO] [1798539801.830069680] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [ERROR] [1798539802.334168756] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539802.334273932] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539802.334342019] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539802.434394982] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539802.434439074] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539802.434495810] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539802.538872255] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539802.540816574] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539802.540904788] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [INFO] [1798539802.930355758] [controller_server]: Passing new path to controller.
+[controller_server-4] [ERROR] [1798539802.937865331] [DWBLocalPlanner]: No valid trajectories out of 159! 
+[controller_server-4] [ERROR] [1798539802.937901960] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-4] [WARN] [1798539802.937961981] [controller_server]: No valid trajectories out of 159! 
+[controller_server-4] [INFO] [1798539803.930484560] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798539804.930946043] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798539805.930768607] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798539807.031823539] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798539808.030511810] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798539809.030353911] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798539810.130360834] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798539811.130582630] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798539812.039560124] [controller_server]: Reached the goal!
+[bt_navigator-8] [INFO] [1798539812.072796149] [bt_navigator]: Goal succeeded
+RESULT {"status": "OK", "success": 1, "time_to_goal_sec": 47.1, "path_length_m": 4.18, "min_obstacle_dist_m": 0.121, "mean_cpu_percent": 34.8, "peak_ram_mb": 433.2, "planner_plugin": "nav2_smac_planner/SmacPlanner2D", "controller_plugin": "dwb_core::DWBLocalPlanner"}
+[INFO] [1798539752.709268027] [basic_navigator]: Publishing Initial Pose
+[INFO] [1798539754.721942887] [basic_navigator]: Setting initial pose
+[INFO] [1798539754.723856948] [basic_navigator]: Publishing Initial Pose
+[INFO] [1798539754.724602630] [basic_navigator]: Waiting for amcl_pose to be received
+[INFO] [1798539754.726219617] [basic_navigator]: Setting initial pose
+[INFO] [1798539754.727048254] [basic_navigator]: Publishing Initial Pose
+[INFO] [1798539754.727808022] [basic_navigator]: Waiting for amcl_pose to be received
+[INFO] [1798539754.729416533] [basic_navigator]: Setting initial pose
+[INFO] [1798539754.730704647] [basic_navigator]: Publishing Initial Pose
+[INFO] [1798539754.732745035] [basic_navigator]: Waiting for amcl_pose to be received
+[INFO] [1798539758.747436670] [basic_navigator]: Nav2 is ready for use!
+[INFO] [1798539761.909371682] [basic_navigator]: Navigating to goal: 1.8 0.8...
+terminate called without an active exception

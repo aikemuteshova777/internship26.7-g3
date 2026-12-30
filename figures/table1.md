@@ -1,20 +1,22 @@
-# Table 1: measured Nav2 results (Gazebo, 2-core x86 cloud machine, not a Raspberry Pi 4)
+# Table 1: measured Nav2 results (Gazebo simulation, 2-core x86 cloud machine, not a Raspberry Pi 4)
 
-| Condition | Planner+Controller, profile | Reached | Time, s | Path, m | Min dist, m | CPU, % | RAM, MB |
-|---|---|---|---|---|---|---|---|
-| static | NavFn+DWB default | 10/10 | 25.8 ± 9.4 | 4.61 | 0.297 | 47.7 | 444 |
-| static | NavFn+DWB tuned | 10/10 | 31.5 ± 18.3 | 4.49 | 0.286 | 41.9 | 444 |
-| static | NavFn+RPP default | 10/10 | 28.8 ± 11.6 | 4.84 | 0.324 | 40.4 | 442 |
-| static | NavFn+RPP tuned | 10/10 | 31.5 ± 16.0 | 5.44 | 0.325 | 40.3 | 441 |
-| static | Smac2D+DWB default | 9/10 | 33.2 ± 12.7 | 4.62 | 0.255 | 46.7 | 437 |
-| static | Smac2D+DWB tuned | 10/10 | 35.0 ± 19.0 | 5.20 | 0.243 | 41.5 | 436 |
-| static | Smac2D+RPP default | 10/10 | 33.0 ± 11.5 | 4.81 | 0.294 | 40.5 | 434 |
-| static | Smac2D+RPP tuned | 9/10 | 33.0 ± 12.8 | 4.99 | 0.271 | 40.0 | 434 |
-| unmapped_obstacle | NavFn+DWB default | 9/10 | 39.0 ± 22.0 | 4.71 | 0.156 | 48.0 | 445 |
-| unmapped_obstacle | NavFn+DWB tuned | 10/10 | 37.9 ± 21.1 | 4.37 | 0.171 | 40.8 | 444 |
-| unmapped_obstacle | NavFn+RPP default | 8/10 | 30.2 ± 6.7 | 4.94 | 0.200 | 41.1 | 442 |
-| unmapped_obstacle | NavFn+RPP tuned | 8/10 | 38.3 ± 18.9 | 5.44 | 0.195 | 40.1 | 442 |
-| unmapped_obstacle | Smac2D+DWB default | 8/10 | 37.0 ± 12.6 | 5.13 | 0.141 | 46.3 | 438 |
-| unmapped_obstacle | Smac2D+DWB tuned | 8/10 | 36.7 ± 12.8 | 4.43 | 0.143 | 41.2 | 437 |
-| unmapped_obstacle | Smac2D+RPP default | 8/10 | 47.2 ± 6.9 | 5.38 | 0.174 | 39.6 | 435 |
-| unmapped_obstacle | Smac2D+RPP tuned | 9/10 | 38.0 ± 10.3 | 5.11 | 0.170 | 39.6 | 435 |
+20 drives per row (2 routes x 2 parameter profiles x 5 repeats). Time, path and distance are medians of successful drives.
+
+| Map | Obstacle | Pair | Reached | Time, s | Path, m | Min lidar dist, m | CPU, % of a core | RAM, MB |
+|---|---|---|---|---|---|---|---|---|
+| world | no | NavFn+DWB | 20/20 | 24.4 | 4.34 | 0.331 | 41.2 | 443 |
+| world | no | NavFn+RPP | 20/20 | 23.6 | 4.35 | 0.343 | 36.8 | 439 |
+| world | no | Smac2D+DWB | 20/20 | 22.3 | 3.91 | 0.212 | 40.9 | 435 |
+| world | no | Smac2D+RPP | 20/20 | 22.2 | 3.92 | 0.234 | 36.4 | 432 |
+| world | yes | NavFn+DWB | 16/20 | 28.2 | 4.45 | 0.126 | 41.4 | 443 |
+| world | yes | NavFn+RPP | 19/20 | 25.2 | 4.36 | 0.148 | 37.2 | 439 |
+| world | yes | Smac2D+DWB | 20/20 | 23.1 | 4.08 | 0.181 | 42.6 | 434 |
+| world | yes | Smac2D+RPP | 20/20 | 22.8 | 4.07 | 0.188 | 37.0 | 432 |
+| house | no | NavFn+DWB | 19/20 | 40.4 | 8.11 | 0.412 | 40.9 | 436 |
+| house | no | NavFn+RPP | 20/20 | 37.6 | 7.65 | 0.4 | 36.9 | 433 |
+| house | no | Smac2D+DWB | 18/20 | 40.1 | 7.96 | 0.382 | 41.5 | 438 |
+| house | no | Smac2D+RPP | 20/20 | 36.0 | 7.37 | 0.401 | 36.5 | 433 |
+| house | yes | NavFn+DWB | 11/20 | 43.0 | 8.44 | 0.163 | 42.1 | 440 |
+| house | yes | NavFn+RPP | 17/20 | 43.2 | 8.58 | 0.166 | 37.6 | 436 |
+| house | yes | Smac2D+DWB | 15/20 | 41.0 | 8.06 | 0.133 | 42.4 | 440 |
+| house | yes | Smac2D+RPP | 7/20 | 68.1 | 9.05 | 0.144 | 38.2 | 437 |

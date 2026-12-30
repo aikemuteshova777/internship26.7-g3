@@ -1,0 +1,21 @@
+# Experiment as it was run (updated 2026-12-30; replaces the plan of 14 December)
+experiment:
+  id: nav2_gazebo_benchmark
+  simulator: gazebo_classic_11
+  ros_distro: humble
+  robot: turtlebot3_burger
+  machine: 2-core x86 GitHub Codespace (not a Raspberry Pi 4)
+pairs: [NavFn+DWB, NavFn+RPP, Smac2D+DWB, Smac2D+RPP]
+profiles: [default, tuned]
+conditions: [static, unmapped_obstacle]
+repeats: 5   # not random seeds
+timeout_sec: 120
+cpu_limits: [2, 1]   # 1 core: small map without obstacle only
+obstacle: {radius_m: 0.1, height_m: 0.4, turtlebot3_world: [0.55, 0.55], house_route_1: [-6.3, 0.51], house_route_2: [6.25, 0.17]}
+routes:
+  turtlebot3_world:
+    world_route_1: {start: [-2.0, -0.5, 0.0], goal: [1.8, 0.8, 1.57]}
+    world_route_2: {start: [1.8, 0.8, 0.0], goal: [-1.5, 1.2, 3.14]}
+  turtlebot3_house:
+    house_route_1: {start: [-6.3, -2.5, 0.0], goal: [-3.0, 3.0, 0.0]}
+    house_route_2: {start: [3.5, 2.5, 0.0], goal: [6.2, -3.0, -1.57]}

@@ -1,0 +1,381 @@
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-29-11-33-53-270026-331be0cec1b6-6064
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [6065]
+[gzserver-1] ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+[gzserver-1] ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+[gzserver-1] ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+[gzserver-1] ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+[gzserver-1] ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+[gzserver-1] ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+[gzserver-1] ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+[gzserver-1] ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+[gzserver-1] AL lib: (EE) ALCplaybackAlsa_open: Could not open playback device 'default': No such file or directory
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-29-11-34-13-405724-331be0cec1b6-6097
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-29-11-34-13-428973-331be0cec1b6-6098
+[INFO] [launch]: Default logging verbosity is set to INFO
+urdf_file_name : turtlebot3_burger.urdf
+[INFO] [spawn_entity.py-1]: process started with pid [6099]
+[INFO] [robot_state_publisher-1]: process started with pid [6101]
+[robot_state_publisher-1] [INFO] [1798544053.541918461] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-1] [INFO] [1798544053.542031482] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-1] [INFO] [1798544053.542047482] [robot_state_publisher]: got segment base_scan
+[robot_state_publisher-1] [INFO] [1798544053.542058683] [robot_state_publisher]: got segment caster_back_link
+[robot_state_publisher-1] [INFO] [1798544053.542068091] [robot_state_publisher]: got segment imu_link
+[robot_state_publisher-1] [INFO] [1798544053.542077648] [robot_state_publisher]: got segment wheel_left_link
+[robot_state_publisher-1] [INFO] [1798544053.542088018] [robot_state_publisher]: got segment wheel_right_link
+[spawn_entity.py-1] [INFO] [1798544053.794173427] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-1] [INFO] [1798544053.795458095] [spawn_entity]: Loading entity XML from file /opt/ros/humble/share/turtlebot3_gazebo/models/turtlebot3_burger/model.sdf
+[spawn_entity.py-1] [INFO] [1798544053.797239529] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-1] [INFO] [1798544053.797963059] [spawn_entity]: Waiting for service /spawn_entity
+[spawn_entity.py-1] [INFO] [1798544053.802464980] [spawn_entity]: Calling service /spawn_entity
+[gzserver-1] [INFO] [1798544054.128985955] [turtlebot3_imu]: <initial_orientation_as_reference> is unset, using default value of false to comply with REP 145 (world as orientation reference)
+[spawn_entity.py-1] [INFO] [1798544054.247840007] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [burger]
+[gzserver-1] [INFO] [1798544054.365917205] [turtlebot3_diff_drive]: Wheel pair 1 separation set to [0.160000m]
+[gzserver-1] [INFO] [1798544054.365970184] [turtlebot3_diff_drive]: Wheel pair 1 diameter set to [0.066000m]
+[gzserver-1] [INFO] [1798544054.369304015] [turtlebot3_diff_drive]: Subscribed to [/cmd_vel]
+[gzserver-1] [INFO] [1798544054.372813204] [turtlebot3_diff_drive]: Advertise odometry on [/odom]
+[gzserver-1] [INFO] [1798544054.379632950] [turtlebot3_diff_drive]: Publishing odom transforms between [odom] and [base_footprint]
+[INFO] [spawn_entity.py-1]: process has finished cleanly [pid 6099]
+[gzserver-1] [INFO] [1798544054.403880599] [turtlebot3_joint_state]: Going to publish joint [wheel_left_joint]
+[gzserver-1] [INFO] [1798544054.403918570] [turtlebot3_joint_state]: Going to publish joint [wheel_right_joint]
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-29-11-34-21-312694-331be0cec1b6-6128
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [map_server-1]: process started with pid [6129]
+[INFO] [amcl-2]: process started with pid [6131]
+[INFO] [lifecycle_manager-3]: process started with pid [6133]
+[INFO] [controller_server-4]: process started with pid [6135]
+[INFO] [smoother_server-5]: process started with pid [6137]
+[INFO] [planner_server-6]: process started with pid [6139]
+[INFO] [behavior_server-7]: process started with pid [6141]
+[INFO] [bt_navigator-8]: process started with pid [6143]
+[INFO] [waypoint_follower-9]: process started with pid [6145]
+[INFO] [velocity_smoother-10]: process started with pid [6147]
+[INFO] [lifecycle_manager-11]: process started with pid [6149]
+[map_server-1] [INFO] [1798544061.959870323] [map_server]: 
+[map_server-1] 	map_server lifecycle node launched. 
+[map_server-1] 	Waiting on external lifecycle transitions to activate
+[map_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1798544061.961445943] [map_server]: Creating
+[lifecycle_manager-3] [INFO] [1798544062.111605939] [lifecycle_manager_localization]: Creating
+[smoother_server-5] [INFO] [1798544062.125286676] [smoother_server]: 
+[smoother_server-5] 	smoother_server lifecycle node launched. 
+[smoother_server-5] 	Waiting on external lifecycle transitions to activate
+[smoother_server-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-5] [INFO] [1798544062.166644684] [smoother_server]: Creating smoother server
+[lifecycle_manager-11] [INFO] [1798544062.171408123] [lifecycle_manager_navigation]: Creating
+[lifecycle_manager-3] [INFO] [1798544062.175581291] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[bt_navigator-8] [INFO] [1798544062.189846064] [bt_navigator]: 
+[bt_navigator-8] 	bt_navigator lifecycle node launched. 
+[bt_navigator-8] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-8] [INFO] [1798544062.189966048] [bt_navigator]: Creating
+[amcl-2] [INFO] [1798544062.198428847] [amcl]: 
+[amcl-2] 	amcl lifecycle node launched. 
+[amcl-2] 	Waiting on external lifecycle transitions to activate
+[amcl-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-2] [INFO] [1798544062.198966400] [amcl]: Creating
+[lifecycle_manager-11] [INFO] [1798544062.203451540] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[lifecycle_manager-3] [INFO] [1798544062.273161817] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-3] [INFO] [1798544062.273222160] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-1] [INFO] [1798544062.274528868] [map_server]: Configuring
+[map_server-1] [INFO] [1798544062.274610361] [map_io]: Loading yaml file: /work/results/real/params/house.yaml
+[map_server-1] [INFO] [1798544062.280890490] [map_io]: resolution: 0.05
+[map_server-1] [INFO] [1798544062.280908494] [map_io]: origin[0]: -10
+[map_server-1] [INFO] [1798544062.280918041] [map_io]: origin[1]: -7
+[map_server-1] [INFO] [1798544062.280926287] [map_io]: origin[2]: 0
+[map_server-1] [INFO] [1798544062.280934943] [map_io]: free_thresh: 0.25
+[map_server-1] [INFO] [1798544062.280943138] [map_io]: occupied_thresh: 0.65
+[map_server-1] [INFO] [1798544062.280952195] [map_io]: mode: trinary
+[map_server-1] [INFO] [1798544062.280961513] [map_io]: negate: 0
+[map_server-1] [INFO] [1798544062.281253137] [map_io]: Loading image_file: /work/results/real/params/house.pgm
+[behavior_server-7] [INFO] [1798544062.330125381] [behavior_server]: 
+[behavior_server-7] 	behavior_server lifecycle node launched. 
+[behavior_server-7] 	Waiting on external lifecycle transitions to activate
+[behavior_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[velocity_smoother-10] [INFO] [1798544062.372070692] [velocity_smoother]: 
+[velocity_smoother-10] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-10] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-1] [INFO] [1798544062.383753103] [map_io]: Read map /work/results/real/params/house.pgm: 400 X 280 map @ 0.05 m/cell
+[waypoint_follower-9] [INFO] [1798544062.391672452] [waypoint_follower]: 
+[waypoint_follower-9] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-9] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-9] [INFO] [1798544062.392416069] [waypoint_follower]: Creating
+[planner_server-6] [INFO] [1798544062.412306861] [planner_server]: 
+[planner_server-6] 	planner_server lifecycle node launched. 
+[planner_server-6] 	Waiting on external lifecycle transitions to activate
+[planner_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-6] [INFO] [1798544062.431589274] [planner_server]: Creating
+[controller_server-4] [INFO] [1798544062.435781995] [controller_server]: 
+[controller_server-4] 	controller_server lifecycle node launched. 
+[controller_server-4] 	Waiting on external lifecycle transitions to activate
+[controller_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-3] [INFO] [1798544062.438968013] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-2] [INFO] [1798544062.440513848] [amcl]: Configuring
+[amcl-2] [INFO] [1798544062.440613444] [amcl]: initTransforms
+[lifecycle_manager-11] [INFO] [1798544062.475608285] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-11] [INFO] [1798544062.476457159] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-4] [INFO] [1798544062.491821551] [controller_server]: Creating controller server
+[amcl-2] [INFO] [1798544062.529318063] [amcl]: initPubSub
+[amcl-2] [INFO] [1798544062.555882749] [amcl]: Subscribed to map topic.
+[planner_server-6] [INFO] [1798544062.583378897] [global_costmap.global_costmap]: 
+[planner_server-6] 	global_costmap lifecycle node launched. 
+[planner_server-6] 	Waiting on external lifecycle transitions to activate
+[planner_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-6] [INFO] [1798544062.588748718] [global_costmap.global_costmap]: Creating Costmap
+[lifecycle_manager-3] [INFO] [1798544062.589868350] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-1] [INFO] [1798544062.590757800] [map_server]: Activating
+[map_server-1] [INFO] [1798544062.594219721] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-2] [INFO] [1798544062.596018808] [amcl]: Received a 400 X 280 map @ 0.050 m/pix
+[controller_server-4] [INFO] [1798544062.616566138] [local_costmap.local_costmap]: 
+[controller_server-4] 	local_costmap lifecycle node launched. 
+[controller_server-4] 	Waiting on external lifecycle transitions to activate
+[controller_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-4] [INFO] [1798544062.617258390] [local_costmap.local_costmap]: Creating Costmap
+[controller_server-4] [INFO] [1798544062.618188195] [controller_server]: Configuring controller interface
+[controller_server-4] [INFO] [1798544062.618280447] [controller_server]: getting goal checker plugins..
+[controller_server-4] [INFO] [1798544062.618337253] [controller_server]: Controller frequency set to 10.0000Hz
+[controller_server-4] [INFO] [1798544062.618369263] [local_costmap.local_costmap]: Configuring
+[controller_server-4] [INFO] [1798544062.659469771] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[controller_server-4] [INFO] [1798544062.672588602] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-4] [INFO] [1798544062.707278317] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[controller_server-4] [INFO] [1798544062.707307151] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-4] [INFO] [1798544062.711255459] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[lifecycle_manager-3] [INFO] [1798544062.722219272] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-3] [INFO] [1798544062.722260098] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-2] [INFO] [1798544062.722979340] [amcl]: Activating
+[amcl-2] [INFO] [1798544062.723014836] [amcl]: Creating bond (amcl) to lifecycle manager.
+[controller_server-4] [INFO] [1798544062.753140091] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-4] [INFO] [1798544062.756008984] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-4] [INFO] [1798544062.762013910] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-4] [INFO] [1798544062.770410389] [controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[controller_server-4] [INFO] [1798544062.775506178] [controller_server]: Setting transform_tolerance to 0.200000
+[controller_server-4] [INFO] [1798544062.814552072] [controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[controller_server-4] [INFO] [1798544062.818721493] [controller_server]: Critic plugin initialized
+[controller_server-4] [INFO] [1798544062.819557543] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[controller_server-4] [INFO] [1798544062.823414210] [controller_server]: Critic plugin initialized
+[controller_server-4] [INFO] [1798544062.823512163] [controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[controller_server-4] [INFO] [1798544062.825102671] [controller_server]: Critic plugin initialized
+[controller_server-4] [INFO] [1798544062.825621719] [controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[controller_server-4] [INFO] [1798544062.826455686] [controller_server]: Critic plugin initialized
+[controller_server-4] [INFO] [1798544062.826556384] [controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[controller_server-4] [INFO] [1798544062.826824394] [controller_server]: Critic plugin initialized
+[controller_server-4] [INFO] [1798544062.826915393] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[controller_server-4] [INFO] [1798544062.827096371] [controller_server]: Critic plugin initialized
+[controller_server-4] [INFO] [1798544062.827178024] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[controller_server-4] [INFO] [1798544062.827338824] [controller_server]: Critic plugin initialized
+[controller_server-4] [INFO] [1798544062.827360524] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-3] [INFO] [1798544062.854461911] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-3] [INFO] [1798544062.854499852] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-3] [INFO] [1798544062.854515792] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[lifecycle_manager-11] [INFO] [1798544062.869703231] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-5] [INFO] [1798544062.870779619] [smoother_server]: Configuring smoother server
+[smoother_server-5] [INFO] [1798544062.899009212] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-5] [INFO] [1798544062.902288872] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-11] [INFO] [1798544062.920103773] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-6] [INFO] [1798544062.920837473] [planner_server]: Configuring
+[planner_server-6] [INFO] [1798544062.920874932] [global_costmap.global_costmap]: Configuring
+[planner_server-6] [INFO] [1798544062.934162218] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-6] [INFO] [1798544062.939172458] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-6] [INFO] [1798544062.942329312] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-6] [INFO] [1798544062.942356172] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-6] [INFO] [1798544062.942672482] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-6] [INFO] [1798544062.958312265] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-6] [INFO] [1798544062.958343062] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-6] [INFO] [1798544062.963297187] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-6] [INFO] [1798544062.982447053] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 400 X 280 at 0.050000 m/pix
+[planner_server-6] [INFO] [1798544062.989576758] [planner_server]: Created global planner plugin GridBased of type nav2_smac_planner/SmacPlanner2D
+[planner_server-6] [INFO] [1798544062.990168642] [planner_server]: Configuring GridBased of type SmacPlanner2D
+[planner_server-6] [INFO] [1798544062.993474021] [planner_server]: Configured plugin GridBased of type SmacPlanner2D with tolerance 0.25, maximum iterations 1000000, max on approach iterations 1000, and allowing unknown traversal.
+[planner_server-6] [INFO] [1798544062.993511701] [planner_server]: Planner Server has GridBased  planners available.
+[amcl-2] [INFO] [1798544063.015718261] [amcl]: createLaserObject
+[lifecycle_manager-11] [INFO] [1798544063.037521779] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-7] [INFO] [1798544063.038243138] [behavior_server]: Configuring
+[behavior_server-7] [INFO] [1798544063.067710344] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-7] [INFO] [1798544063.070029311] [behavior_server]: Configuring spin
+[behavior_server-7] [INFO] [1798544063.090682456] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-7] [INFO] [1798544063.093351306] [behavior_server]: Configuring backup
+[behavior_server-7] [INFO] [1798544063.107938658] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-7] [INFO] [1798544063.112097018] [behavior_server]: Configuring drive_on_heading
+[behavior_server-7] [INFO] [1798544063.128738259] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[behavior_server-7] [INFO] [1798544063.132489449] [behavior_server]: Configuring assisted_teleop
+[behavior_server-7] [INFO] [1798544063.150097959] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-7] [INFO] [1798544063.153524583] [behavior_server]: Configuring wait
+[lifecycle_manager-11] [INFO] [1798544063.167946586] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-8] [INFO] [1798544063.168615584] [bt_navigator]: Configuring
+[lifecycle_manager-11] [INFO] [1798544063.319258932] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-9] [INFO] [1798544063.320109409] [waypoint_follower]: Configuring
+[waypoint_follower-9] [INFO] [1798544063.350548832] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-11] [INFO] [1798544063.353476696] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-10] [INFO] [1798544063.353776649] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-11] [INFO] [1798544063.367693626] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-4] [INFO] [1798544063.367868713] [controller_server]: Activating
+[controller_server-4] [INFO] [1798544063.367913968] [local_costmap.local_costmap]: Activating
+[controller_server-4] [INFO] [1798544063.367931670] [local_costmap.local_costmap]: Checking transform
+[controller_server-4] [INFO] [1798544063.368027620] [local_costmap.local_costmap]: start
+[controller_server-4] [INFO] [1798544063.718707969] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1798544063.830325840] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-11] [INFO] [1798544063.830378508] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-5] [INFO] [1798544063.831804112] [smoother_server]: Activating
+[smoother_server-5] [INFO] [1798544063.835319853] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1798544063.957842002] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-11] [INFO] [1798544063.957893498] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-6] [INFO] [1798544063.959039294] [planner_server]: Activating
+[planner_server-6] [INFO] [1798544063.959086001] [global_costmap.global_costmap]: Activating
+[planner_server-6] [INFO] [1798544063.959101720] [global_costmap.global_costmap]: Checking transform
+[planner_server-6] [INFO] [1798544063.959144680] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798544064.459204618] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1798544064.862316741] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1798544064.959210065] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798544065.459211503] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798544065.959222480] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798544066.459204031] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798544066.959203657] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1798544067.091984664] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1798544067.459167007] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798544067.959214419] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798544068.459236316] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798544068.959711088] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1798544069.277161987] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1798544069.459202275] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798544069.959211247] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798544070.459201666] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798544070.959795880] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798544071.459201057] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1798544071.501304279] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1798544071.959211245] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798544072.459202334] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798544072.959715117] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798544073.459233615] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1798544073.796718439] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1798544073.959195086] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798544074.459203658] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798544074.959208893] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798544075.459219272] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-6] [INFO] [1798544075.959212004] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [WARN] [1798544076.063999590] [amcl]: AMCL cannot publish a pose or update the transform. Please set the initial pose...
+[planner_server-6] [INFO] [1798544076.459208905] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[amcl-2] [INFO] [1798544076.707806055] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1798544076.707866297] [amcl]: Setting pose (40.500000): -6.300 -2.500 -0.000
+[amcl-2] [INFO] [1798544076.711063414] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1798544076.711104130] [amcl]: Setting pose (40.500000): -6.300 -2.500 -0.000
+[amcl-2] [INFO] [1798544076.717176582] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1798544076.717212028] [amcl]: Setting pose (40.500000): -6.300 -2.500 -0.000
+[amcl-2] [INFO] [1798544076.722702143] [amcl]: initialPoseReceived
+[amcl-2] [INFO] [1798544076.722735725] [amcl]: Setting pose (40.500000): -6.300 -2.500 -0.000
+[amcl-2] [INFO] [1798544076.731702749] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1798544076.732208663] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 40.600000 but the latest data is at time 40.578000, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-2] [INFO] [1798544076.732240442] [amcl]: Setting pose (40.600000): -6.300 -2.500 0.000
+[amcl-2] [INFO] [1798544076.834325441] [amcl]: initialPoseReceived
+[amcl-2] [WARN] [1798544076.834407254] [amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 40.700000 but the latest data is at time 40.680000, when looking up transform from frame [base_footprint] to frame [odom])
+[amcl-2] [INFO] [1798544076.834428233] [amcl]: Setting pose (40.700000): -6.300 -2.500 0.000
+[planner_server-6] [INFO] [1798544076.959230819] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation at time 40.816000, but only time 41.735000 is in the buffer, when looking up transform from frame [base_link] to frame [map]
+[planner_server-6] [INFO] [1798544077.459216692] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 41.292000 but the earliest data is at time 41.735000, when looking up transform from frame [base_link] to frame [map]
+[planner_server-6] [INFO] [1798544077.959323307] [global_costmap.global_costmap]: start
+[planner_server-6] [INFO] [1798544079.012617942] [planner_server]: Activating plugin GridBased of type SmacPlanner2D
+[planner_server-6] [INFO] [1798544079.017546026] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1798544079.130899847] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-11] [INFO] [1798544079.130954398] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-7] [INFO] [1798544079.133817752] [behavior_server]: Activating
+[behavior_server-7] [INFO] [1798544079.133866693] [behavior_server]: Activating spin
+[behavior_server-7] [INFO] [1798544079.133885688] [behavior_server]: Activating backup
+[behavior_server-7] [INFO] [1798544079.133900246] [behavior_server]: Activating drive_on_heading
+[behavior_server-7] [INFO] [1798544079.133916045] [behavior_server]: Activating assisted_teleop
+[behavior_server-7] [INFO] [1798544079.133930773] [behavior_server]: Activating wait
+[behavior_server-7] [INFO] [1798544079.133948906] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1798544079.272631627] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-11] [INFO] [1798544079.272700396] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-8] [INFO] [1798544079.273686215] [bt_navigator]: Activating
+[bt_navigator-8] [INFO] [1798544079.454681820] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1798544079.582856391] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-11] [INFO] [1798544079.582907817] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-9] [INFO] [1798544079.587128380] [waypoint_follower]: Activating
+[waypoint_follower-9] [INFO] [1798544079.587192129] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1798544079.712939912] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-11] [INFO] [1798544079.713563385] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-10] [INFO] [1798544079.714794813] [velocity_smoother]: Activating
+[velocity_smoother-10] [INFO] [1798544079.716545140] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1798544079.833995024] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-11] [INFO] [1798544079.834042763] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-11] [INFO] [1798544079.834058352] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[bt_navigator-8] [INFO] [1798544086.138598679] [bt_navigator]: Begin navigating from current location (-6.30, -2.50) to (-3.00, 3.00)
+[planner_server-6] [WARN] [1798544086.151025551] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz
+[controller_server-4] [INFO] [1798544086.175033162] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-4] [WARN] [1798544086.175095248] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-4] [INFO] [1798544087.275961468] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544088.275978980] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544089.375982252] [controller_server]: Passing new path to controller.
+[bt_navigator-8] [WARN] [1798544089.443814241] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [INFO] [1798544090.375967236] [controller_server]: Passing new path to controller.
+[bt_navigator-8] [WARN] [1798544090.839006680] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [INFO] [1798544091.377715240] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544092.375965254] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544093.475980135] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544094.476692960] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544095.475971897] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544096.575965776] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544097.575970507] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544098.576732240] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544099.675985213] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544100.675967328] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544101.676217517] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544102.675961114] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544103.776362396] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544104.778025900] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544105.775983483] [controller_server]: Passing new path to controller.
+[bt_navigator-8] [WARN] [1798544106.193148467] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-8] [WARN] [1798544106.200741356] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-8] [WARN] [1798544106.211757594] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-8] [WARN] [1798544106.227974446] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-8] [WARN] [1798544106.233223181] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[bt_navigator-8] [WARN] [1798544106.239376914] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [INFO] [1798544106.875966813] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544107.875974001] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544108.875967692] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544109.875964645] [controller_server]: Passing new path to controller.
+[bt_navigator-8] [WARN] [1798544110.079514545] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [INFO] [1798544110.975971815] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544111.976642796] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544112.975971488] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544113.975953567] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544115.076014484] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544116.075967415] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544117.075940006] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544118.175972841] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544119.175965332] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544120.175984109] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544121.175968729] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544122.275980124] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544123.275973203] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544124.275965424] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544125.275975134] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544126.375964855] [controller_server]: Passing new path to controller.
+[bt_navigator-8] [WARN] [1798544127.173764088] [BehaviorTreeEngine]: Behavior Tree tick rate 100.00 was exceeded!
+[controller_server-4] [INFO] [1798544127.375978586] [controller_server]: Passing new path to controller.
+[controller_server-4] [INFO] [1798544128.282001964] [controller_server]: Reached the goal!
+[bt_navigator-8] [INFO] [1798544128.314001532] [bt_navigator]: Goal succeeded
+RESULT {"status": "OK", "success": 1, "time_to_goal_sec": 40.1, "path_length_m": 8.05, "min_obstacle_dist_m": 0.364, "mean_cpu_percent": 37.6, "peak_ram_mb": 436.6, "planner_plugin": "nav2_smac_planner/SmacPlanner2D", "controller_plugin": "dwb_core::DWBLocalPlanner"}
+[INFO] [1798544073.697100077] [basic_navigator]: Publishing Initial Pose
+[INFO] [1798544076.706715387] [basic_navigator]: Setting initial pose
+[INFO] [1798544076.707457181] [basic_navigator]: Publishing Initial Pose
+[INFO] [1798544076.708294944] [basic_navigator]: Waiting for amcl_pose to be received
+[INFO] [1798544076.709925337] [basic_navigator]: Setting initial pose
+[INFO] [1798544076.710643026] [basic_navigator]: Publishing Initial Pose
+[INFO] [1798544076.712124861] [basic_navigator]: Waiting for amcl_pose to be received
+[INFO] [1798544076.714123491] [basic_navigator]: Setting initial pose
+[INFO] [1798544076.716980412] [basic_navigator]: Publishing Initial Pose
+[INFO] [1798544076.718833791] [basic_navigator]: Waiting for amcl_pose to be received
+[INFO] [1798544076.720111034] [basic_navigator]: Setting initial pose
+[INFO] [1798544076.720864731] [basic_navigator]: Publishing Initial Pose
+[INFO] [1798544076.722072595] [basic_navigator]: Waiting for amcl_pose to be received
+[INFO] [1798544076.728847067] [basic_navigator]: Setting initial pose
+[INFO] [1798544076.729550580] [basic_navigator]: Publishing Initial Pose
+[INFO] [1798544076.730952546] [basic_navigator]: Waiting for amcl_pose to be received
+[INFO] [1798544076.833595081] [basic_navigator]: Setting initial pose
+[INFO] [1798544076.834147943] [basic_navigator]: Publishing Initial Pose
+[INFO] [1798544076.834868818] [basic_navigator]: Waiting for amcl_pose to be received
+[INFO] [1798544082.920297317] [basic_navigator]: Nav2 is ready for use!
+[INFO] [1798544086.137239272] [basic_navigator]: Navigating to goal: -3.0 3.0...
+terminate called without an active exception

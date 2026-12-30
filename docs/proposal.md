@@ -1,16 +1,17 @@
-# Research proposal: Nav2 planner-controller benchmarking
-**Author:** Aike Muteshova (I33). **Track:** G3. **Revised:** 2026-12-29.
+# Research proposal: Nav2 planner–controller pairs for small mobile robots
 
-## Motivation
-Small mobile robots run on limited computers, so the choice of Nav2 planner and controller affects both reliability and load. Raspberry Pi 4 is the motivating target; it was not available for measurements.
+**Author:** Aike Muteshova (I33), track G3. First version 11 December 2026, updated 30 December 2026.
+
+## Problem
+Small robots run navigation on modest computers such as the Raspberry Pi 4. Nav2 offers several planners and controllers, and a poor choice costs reliability or computing time.
 
 ## Questions
-1. How do NavFn / Smac 2D and DWB / RPP affect success, time, path length and clearance?
-2. How much CPU and RAM do the four pairs use?
-3. What changes when an obstacle is missing from the map?
+1. How do NavFn and Smac Planner 2D with DWB and Regulated Pure Pursuit differ in success, path length, time and distance to objects?
+2. What CPU and memory load does each pair cause?
+3. Which pair is the best candidate for a small computer?
 
 ## Method
-See `methods_v1.pdf`: 4 pairs x 2 profiles x 2 routes x 5 repeats x 2 conditions = 160 drives on turtlebot3_world.
+Gazebo simulation of a TurtleBot3 Burger on `turtlebot3_world` and `turtlebot3_house`, four pairs, two parameter profiles, two routes per map, five repeats, without and with an unmapped obstacle. Details: `data_card.md`, `methods_v1.pdf`.
 
-## Not done (future work)
-Real Raspberry Pi 4, CPU quotas, the turtlebot3_house map, moving obstacles, contact detection.
+## Scope change
+Deployment on a Raspberry Pi 4 was planned but not done: no board was available, so it is not verified on device. A one-core limit on the x86 machine was measured instead; it is not an emulation of a Pi.
